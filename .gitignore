@@ -1,0 +1,25 @@
+# Godot's import cache and local editor state (the *.import files next to assets ARE committed)
+.godot/
+export_credentials.cfg
+
+# The Android build template Godot unpacks for AAB exports, and all build output
+/android/
+/build/
+test.log
+
+# Signing material must never be committed
+*.keystore
+*.jks
+*.p12
+*.keystore.base64
+keystore.txt
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

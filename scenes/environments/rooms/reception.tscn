@@ -1,0 +1,446 @@
+[gd_scene load_steps=37 format=3]
+
+[ext_resource type="Script" path="res://scripts/environments/room.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/environments/blocker.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/environments/wall_reception.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/environments/ceiling.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/environments/floor_checker.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/props/lamp_ceiling.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/fx/light_radial.png" id="7"]
+[ext_resource type="Script" path="res://scripts/environments/room_light.gd" id="8"]
+[ext_resource type="Texture2D" path="res://assets/props/door_security.png" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/door.tscn" id="10"]
+[ext_resource type="Texture2D" path="res://assets/props/door_wood.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/props/sign_offices.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/props/desk_reception.png" id="13"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/examine_point.tscn" id="14"]
+[ext_resource type="Texture2D" path="res://assets/props/notebook.png" id="15"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/document_pickup.tscn" id="16"]
+[ext_resource type="Texture2D" path="res://assets/props/batteries.png" id="17"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/battery_pickup.tscn" id="18"]
+[ext_resource type="Texture2D" path="res://assets/props/chair.png" id="19"]
+[ext_resource type="Texture2D" path="res://assets/props/chair_child.png" id="20"]
+[ext_resource type="Texture2D" path="res://assets/props/elevator_lit.png" id="21"]
+[ext_resource type="Texture2D" path="res://assets/props/elevator.png" id="22"]
+[ext_resource type="Texture2D" path="res://assets/props/sign_lift.png" id="23"]
+[ext_resource type="Texture2D" path="res://assets/props/mural.png" id="24"]
+[ext_resource type="Texture2D" path="res://assets/props/bench.png" id="25"]
+[ext_resource type="Texture2D" path="res://assets/props/paper_doc.png" id="26"]
+[ext_resource type="Texture2D" path="res://assets/props/plant_dead.png" id="27"]
+[ext_resource type="Texture2D" path="res://assets/props/door_lab.png" id="28"]
+[ext_resource type="Texture2D" path="res://assets/props/sign_labs.png" id="29"]
+[ext_resource type="Texture2D" path="res://assets/props/door_medical.png" id="30"]
+[ext_resource type="Texture2D" path="res://assets/props/sign_medical.png" id="31"]
+[ext_resource type="Texture2D" path="res://assets/props/door_metal.png" id="32"]
+[ext_resource type="Texture2D" path="res://assets/props/sign_storage.png" id="33"]
+[ext_resource type="Texture2D" path="res://assets/props/door_stairs.png" id="34"]
+[ext_resource type="Texture2D" path="res://assets/props/sign_stairs.png" id="35"]
+[ext_resource type="Texture2D" path="res://assets/fx/dust.png" id="36"]
+
+[node name="reception" type="Node2D"]
+script = ExtResource("1")
+room_id = "reception"
+width = 2900
+ambience = "facility"
+music = ""
+floor_kind = "concrete"
+ambient_color = Color(0.44, 0.44, 0.54, 1)
+powered_color = Color(0.44, 0.44, 0.54, 1)
+
+[node name="Ambient" type="CanvasModulate" parent="."]
+color = Color(0.44, 0.44, 0.54, 1)
+
+[node name="Solid" type="Node2D" parent="."]
+
+[node name="Wallleft" type="StaticBody2D" parent="Solid"]
+position = Vector2(-30, 700)
+script = ExtResource("2")
+size = Vector2(60, 1000)
+
+[node name="Wallright" type="StaticBody2D" parent="Solid"]
+position = Vector2(2930, 700)
+script = ExtResource("2")
+size = Vector2(60, 1000)
+
+[node name="Wall" type="Sprite2D" parent="."]
+z_index = -20
+texture_repeat = 2
+position = Vector2(0, 0)
+texture = ExtResource("3")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2900, 616)
+
+[node name="Ceiling" type="Sprite2D" parent="."]
+z_index = -15
+texture_repeat = 2
+position = Vector2(0, -260)
+texture = ExtResource("4")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2900, 260)
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -10
+texture_repeat = 2
+position = Vector2(0, 616)
+texture = ExtResource("5")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2900, 104)
+
+[node name="Scenery" type="Node2D" parent="."]
+
+[node name="LampCeiling" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(300, 36)
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-55, -36)
+
+[node name="Lights" type="Node2D" parent="."]
+
+[node name="Light" type="PointLight2D" parent="Lights"]
+position = Vector2(300, 130)
+color = Color(1, 0.84, 0.58, 1)
+energy = 0.82
+texture = ExtResource("7")
+texture_scale = 2.1
+script = ExtResource("8")
+
+[node name="LampCeiling2" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(850, 36)
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-55, -36)
+
+[node name="Light2" type="PointLight2D" parent="Lights"]
+position = Vector2(850, 130)
+color = Color(1, 0.84, 0.58, 1)
+energy = 0.82
+texture = ExtResource("7")
+texture_scale = 2.1
+script = ExtResource("8")
+flicker = 0.3
+
+[node name="LampCeiling3" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(1500, 36)
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-55, -36)
+
+[node name="Light3" type="PointLight2D" parent="Lights"]
+position = Vector2(1500, 130)
+color = Color(1, 0.84, 0.58, 1)
+energy = 0.82
+texture = ExtResource("7")
+texture_scale = 2.1
+script = ExtResource("8")
+
+[node name="LampCeiling4" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(2140, 36)
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-55, -36)
+
+[node name="Light4" type="PointLight2D" parent="Lights"]
+position = Vector2(2140, 130)
+color = Color(1, 0.84, 0.58, 1)
+energy = 0.82
+texture = ExtResource("7")
+texture_scale = 2.1
+script = ExtResource("8")
+
+[node name="LampCeiling5" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(2740, 36)
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-55, -36)
+
+[node name="Light5" type="PointLight2D" parent="Lights"]
+position = Vector2(2740, 130)
+color = Color(1, 0.84, 0.58, 1)
+energy = 0.82
+texture = ExtResource("7")
+texture_scale = 2.1
+script = ExtResource("8")
+flicker = 0.7
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="DoorReceptionSecurity" parent="Interactables" instance=ExtResource("10")]
+position = Vector2(95, 648)
+interact_id = "door_reception_security"
+prompt_key = "PROMPT_ENTER"
+box = Vector2(120, 260)
+art = ExtResource("9")
+art_lift = 22
+use_priority = 8
+target_room = "security"
+target_spawn = "from_reception"
+
+[node name="DoorReceptionOffices" parent="Interactables" instance=ExtResource("10")]
+position = Vector2(340, 648)
+interact_id = "door_reception_offices"
+prompt_key = "PROMPT_ENTER"
+box = Vector2(120, 260)
+art = ExtResource("11")
+art_lift = 22
+use_priority = 8
+target_room = "offices"
+target_spawn = "from_reception"
+
+[node name="SignOffices" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(340, 332)
+texture = ExtResource("12")
+centered = false
+offset = Vector2(-56.5, -38)
+
+[node name="DeskReception" type="Sprite2D" parent="Scenery"]
+z_index = -5
+position = Vector2(720, 626)
+texture = ExtResource("13")
+centered = false
+offset = Vector2(-190, -150)
+
+[node name="ExDesk" parent="Interactables" instance=ExtResource("14")]
+position = Vector2(780, 648)
+interact_id = "ex_desk"
+prompt_key = "PROMPT_EXAMINE"
+box = Vector2(170, 230)
+dialogue_key = "ex_desk"
+
+[node name="ReadDocVisitorBook" parent="Interactables" instance=ExtResource("16")]
+position = Vector2(620, 648)
+interact_id = "read_doc_visitor_book"
+prompt_key = "PROMPT_READ"
+box = Vector2(70, 220)
+art = ExtResource("15")
+art_lift = 172
+glint = true
+use_priority = 25
+doc_id = "doc_visitor_book"
+
+[node name="BatteryReception" parent="Interactables" instance=ExtResource("18")]
+position = Vector2(880, 648)
+interact_id = "battery_reception"
+prompt_key = "PROMPT_TAKE"
+box = Vector2(70, 220)
+art = ExtResource("17")
+art_lift = 172
+glint = true
+use_priority = 28
+
+[node name="Chair" type="Sprite2D" parent="Scenery"]
+z_index = -5
+position = Vector2(990, 626)
+texture = ExtResource("19")
+centered = false
+offset = Vector2(-34, -108)
+
+[node name="ExChairs" parent="Interactables" instance=ExtResource("14")]
+position = Vector2(1070, 648)
+interact_id = "ex_chairs"
+prompt_key = "PROMPT_EXAMINE"
+box = Vector2(70, 230)
+art = ExtResource("20")
+art_lift = 22
+dialogue_key = "ex_chairs"
+
+[node name="DoorReceptionRestricted" parent="Interactables" instance=ExtResource("10")]
+position = Vector2(1270, 648)
+interact_id = "door_reception_restricted"
+prompt_key = "PROMPT_ENTER"
+box = Vector2(150, 300)
+art = ExtResource("22")
+art_lift = 22
+use_priority = 8
+requires = PackedStringArray("flag:power_on=ex_elevator_dead", "item:victor_badge=ex_elevator_nobadge")
+target_room = "restricted"
+target_spawn = "from_lift"
+open_art = ExtResource("21")
+open_flag = "power_on"
+
+[node name="SignLift" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(1270, 312)
+texture = ExtResource("23")
+centered = false
+offset = Vector2(-48, -38)
+
+[node name="Mural" type="Sprite2D" parent="Scenery"]
+z_index = -7
+position = Vector2(1750, 430)
+texture = ExtResource("24")
+centered = false
+offset = Vector2(-310, -196)
+
+[node name="ExMural" parent="Interactables" instance=ExtResource("14")]
+position = Vector2(1700, 648)
+interact_id = "ex_mural"
+prompt_key = "PROMPT_EXAMINE"
+box = Vector2(260, 230)
+dialogue_key = "ex_mural"
+
+[node name="Bench" type="Sprite2D" parent="Scenery"]
+z_index = -5
+position = Vector2(1760, 626)
+texture = ExtResource("25")
+centered = false
+offset = Vector2(-118, -96)
+
+[node name="ReadDocBrochure" parent="Interactables" instance=ExtResource("16")]
+position = Vector2(1830, 648)
+interact_id = "read_doc_brochure"
+prompt_key = "PROMPT_READ"
+box = Vector2(70, 220)
+art = ExtResource("26")
+art_lift = 118
+glint = true
+use_priority = 25
+doc_id = "doc_brochure"
+
+[node name="PlantDead" type="Sprite2D" parent="Scenery"]
+z_index = -5
+position = Vector2(2010, 626)
+texture = ExtResource("27")
+centered = false
+offset = Vector2(-38, -134)
+
+[node name="DoorReceptionLabs" parent="Interactables" instance=ExtResource("10")]
+position = Vector2(2150, 648)
+interact_id = "door_reception_labs"
+prompt_key = "PROMPT_ENTER"
+box = Vector2(120, 260)
+art = ExtResource("28")
+art_lift = 22
+use_priority = 8
+requires = PackedStringArray("item:keycard_l2=labs_locked")
+target_room = "labs"
+target_spawn = "from_reception"
+
+[node name="SignLabs" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(2150, 332)
+texture = ExtResource("29")
+centered = false
+offset = Vector2(-119.5, -38)
+
+[node name="DoorReceptionMedical" parent="Interactables" instance=ExtResource("10")]
+position = Vector2(2380, 648)
+interact_id = "door_reception_medical"
+prompt_key = "PROMPT_ENTER"
+box = Vector2(120, 260)
+art = ExtResource("30")
+art_lift = 22
+use_priority = 8
+requires = PackedStringArray("item:medical_key=medical_locked")
+target_room = "medical"
+target_spawn = "from_reception"
+
+[node name="SignMedical" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(2380, 332)
+texture = ExtResource("31")
+centered = false
+offset = Vector2(-83, -38)
+
+[node name="DoorReceptionStorage" parent="Interactables" instance=ExtResource("10")]
+position = Vector2(2580, 648)
+interact_id = "door_reception_storage"
+prompt_key = "PROMPT_ENTER"
+box = Vector2(120, 260)
+art = ExtResource("32")
+art_lift = 22
+use_priority = 8
+requires = PackedStringArray("flag:lullaby_heard=storage_jammed")
+target_room = "storage"
+target_spawn = "from_reception"
+
+[node name="SignStorage" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(2580, 332)
+texture = ExtResource("33")
+centered = false
+offset = Vector2(-56.5, -38)
+
+[node name="DoorReceptionPower" parent="Interactables" instance=ExtResource("10")]
+position = Vector2(2790, 648)
+interact_id = "door_reception_power"
+prompt_key = "PROMPT_ENTER"
+box = Vector2(120, 260)
+art = ExtResource("34")
+art_lift = 22
+use_priority = 8
+requires = PackedStringArray("flag:power_on=ex_service_door")
+target_room = "power"
+target_spawn = "from_reception"
+
+[node name="SignStairs" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(2790, 332)
+texture = ExtResource("35")
+centered = false
+offset = Vector2(-93.5, -38)
+
+[node name="ReadDocNews" parent="Interactables" instance=ExtResource("16")]
+position = Vector2(1510, 648)
+interact_id = "read_doc_news"
+prompt_key = "PROMPT_READ"
+box = Vector2(70, 220)
+art = ExtResource("26")
+art_lift = 40
+glint = true
+use_priority = 25
+doc_id = "doc_news"
+
+[node name="Dust" type="CPUParticles2D" parent="." groups=["dust"]]
+z_index = 3
+position = Vector2(1450, 300)
+amount = 96
+texture = ExtResource("36")
+lifetime = 14
+preprocess = 14
+emission_shape = 3
+emission_rect_extents = Vector2(1450, 300)
+spread = 180
+gravity = Vector2(0, 1.5)
+initial_velocity_min = 3
+initial_velocity_max = 9
+scale_amount_min = 0.25
+scale_amount_max = 0.6
+color = Color(1, 1, 1, 0.4)
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Spawns"]
+position = Vector2(200, 648)
+
+[node name="from_security" type="Marker2D" parent="Spawns"]
+position = Vector2(200, 648)
+
+[node name="from_offices" type="Marker2D" parent="Spawns"]
+position = Vector2(340, 648)
+
+[node name="from_lift" type="Marker2D" parent="Spawns"]
+position = Vector2(1270, 648)
+
+[node name="from_restricted" type="Marker2D" parent="Spawns"]
+position = Vector2(1270, 648)
+
+[node name="from_labs" type="Marker2D" parent="Spawns"]
+position = Vector2(2150, 648)
+
+[node name="from_medical" type="Marker2D" parent="Spawns"]
+position = Vector2(2380, 648)
+
+[node name="from_storage" type="Marker2D" parent="Spawns"]
+position = Vector2(2580, 648)
+
+[node name="from_power" type="Marker2D" parent="Spawns"]
+position = Vector2(2760, 648)

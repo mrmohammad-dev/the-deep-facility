@@ -1,0 +1,129 @@
+{
+  "events": [
+    {"id": "intro", "on": "room_entered", "ref": "entrance", "once": true, "do": [
+      {"lock": true}, {"chapter": 1}, {"wait": 2.2}, {"say": "intro_arrive"}, {"sfx": "radio_on"}, {"say": "intro_intercom"},
+      {"sfx": "radio_off"}, {"objective": "OBJ_ENTER"}, {"toast": "TUT_MOVE"}, {"lock": false}, {"checkpoint": true}
+    ]},
+    {"id": "card_used", "on": "interacted", "ref": "entrance_reader", "once": true, "if": {"items": ["card_jonah"]}, "do": [
+      {"flag": "gate_opened"}, {"sfx": "keypad_ok"}, {"say": "card_accepted"}, {"sfx": "door_open"}
+    ]},
+    {"id": "sec_enter", "on": "room_entered", "ref": "security", "once": true, "do": [
+      {"say": "sec_arrive"}, {"objective": "OBJ_GATE"}, {"checkpoint": true}
+    ]},
+    {"id": "gate_solved", "on": "puzzle_solved", "ref": "gate", "once": true, "do": [
+      {"flag": "gate_unlocked"}, {"sfx": "door_open"}, {"say": "gate_opened_line"}, {"objective": "OBJ_DEEPER"}
+    ]},
+    {"id": "rec_enter", "on": "room_entered", "ref": "reception", "once": true, "do": [
+      {"chapter": 2}, {"wait": 1.0}, {"sfx": "radio_on"}, {"say": "rec_arrive"}, {"sfx": "radio_off"}, {"objective": "OBJ_OFFICE"}, {"checkpoint": true}
+    ]},
+    {"id": "off_enter", "on": "room_entered", "ref": "offices", "once": true, "do": [
+      {"say": "off_arrive"}
+    ]},
+    {"id": "report_read", "on": "document_closed", "ref": "doc_incident_report", "once": true, "do": [
+      {"say": "report_reaction"}
+    ]},
+    {"id": "photo_seen", "on": "interacted", "ref": "offices_photo", "once": true, "do": [
+      {"flag": "photo_seen"}
+    ]},
+    {"id": "shelf_open", "on": "interacted", "ref": "offices_bookshelf", "once": true, "if": {"flags": ["photo_seen"]}, "do": [
+      {"flag": "bookshelf_open"}, {"sfx": "door_open"}, {"say": "bookshelf_opens"}
+    ]},
+    {"id": "got_keycard", "on": "item_added", "ref": "keycard_l2", "once": true, "do": [
+      {"objective": "OBJ_LABS"}
+    ]},
+    {"id": "study_enter", "on": "room_entered", "ref": "study", "once": true, "do": [
+      {"say": "study_arrive"}
+    ]},
+    {"id": "labs_enter", "on": "room_entered", "ref": "labs", "once": true, "do": [
+      {"chapter": 3}, {"say": "labs_arrive"}, {"checkpoint": true}
+    ]},
+    {"id": "labs_glimpse", "on": "zone_entered", "ref": "labs_glimpse", "once": true, "do": [
+      {"lights": "flicker"}, {"sfx": "stinger_soft"}, {"glimpse": 1750}, {"wait": 1.2}, {"say": "glimpse_reaction"}
+    ]},
+    {"id": "arc_enter", "on": "room_entered", "ref": "archives", "once": true, "do": [
+      {"say": "arc_arrive"}, {"objective": "OBJ_ARCHIVES"}
+    ]},
+    {"id": "timeline_done", "on": "puzzle_solved", "ref": "timeline", "once": true, "do": [
+      {"flag": "timeline_done"}, {"sfx": "locker_open"}, {"say": "timeline_solved"}, {"give": "medical_key"}, {"document": "doc_sayle_order"}, {"objective": "OBJ_MEDICAL"}
+    ]},
+    {"id": "med_enter", "on": "room_entered", "ref": "medical", "once": true, "do": [
+      {"say": "med_arrive"}, {"objective": "OBJ_TAPE"}, {"checkpoint": true}
+    ]},
+    {"id": "tape_made", "on": "item_added", "ref": "tape_lullaby", "once": true, "do": [
+      {"sfx": "tape_click"}, {"say": "tape_repaired"}
+    ]},
+    {"id": "lullaby", "on": "interacted", "ref": "med_recorder", "once": true, "if": {"items": ["tape_lullaby"]}, "do": [
+      {"lock": true}, {"sfx": "tape_click"}, {"music": "lullaby_tape"}, {"audio_log": "log_lullaby"}, {"flashback": "medical"},
+      {"say": "flashback_lullaby"}, {"flashback": "end"}, {"music": ""}, {"wait": 1.5}, {"sfx": "knock"}, {"wait": 0.9}, {"sfx": "knock"},
+      {"wait": 0.9}, {"sfx": "knock"}, {"shake": 4}, {"say": "knocks_after_tape"}, {"flag": "lullaby_heard"}, {"objective": "OBJ_STORAGE"},
+      {"lock": false}, {"checkpoint": true}
+    ]},
+    {"id": "sto_enter", "on": "room_entered", "ref": "storage", "once": true, "do": [
+      {"say": "sto_arrive"}, {"checkpoint": true}
+    ]},
+    {"id": "hunt", "on": "zone_entered", "ref": "storage_hunt", "once": false, "if": {"not_flags": ["storage_hunt_done"]}, "do": [
+      {"chapter": 4}, {"sfx": "door_close"}, {"lights": "out"}, {"objective": "OBJ_HIDE"}, {"encounter": "storage_hunt"}, {"say": "hunt_start"}
+    ]},
+    {"id": "hunt_done", "on": "encounter_finished", "ref": "storage_hunt", "once": true, "do": [
+      {"flag": "storage_hunt_done"}, {"lights": "restore"}, {"wait": 1.0}, {"say": "hunt_after"}, {"objective": "OBJ_FUSE"}, {"checkpoint": true}
+    ]},
+    {"id": "tun_enter", "on": "room_entered", "ref": "tunnels", "once": true, "do": [
+      {"say": "tun_arrive"}, {"checkpoint": true}
+    ]},
+    {"id": "chase", "on": "zone_entered", "ref": "tunnels_chase", "once": false, "if": {"not_flags": ["chase_done"]}, "do": [
+      {"sfx": "stinger_soft"}, {"encounter": "tunnel_chase"}, {"say": "chase_start"}
+    ]},
+    {"id": "chase_end", "on": "encounter_finished", "ref": "tunnel_chase", "once": true, "do": [
+      {"flag": "chase_done"}, {"wait": 0.8}, {"say": "chase_escape"}, {"objective": "OBJ_POWER"}, {"checkpoint": true}
+    ]},
+    {"id": "pow_enter", "on": "room_entered", "ref": "power", "once": true, "do": [
+      {"say": "pow_arrive"}, {"objective": "OBJ_POWER"}, {"checkpoint": true}
+    ]},
+    {"id": "fuse_in", "on": "interacted", "ref": "power_fusebox", "once": true, "if": {"items": ["fuse"]}, "do": [
+      {"take": "fuse"}, {"flag": "fuse_in"}, {"sfx": "breaker"}, {"say": "fuse_inserted"}
+    ]},
+    {"id": "power_on", "on": "puzzle_solved", "ref": "breaker", "once": true, "do": [
+      {"flag": "power_on"}, {"sfx": "generator_start"}, {"lights": "powered"}, {"shake": 3}, {"wait": 1.5},
+      {"sfx": "radio_on"}, {"say": "power_restored"}, {"sfx": "radio_off"}, {"objective": "OBJ_BADGE"}, {"checkpoint": true}
+    ]},
+    {"id": "badge", "on": "item_added", "ref": "victor_badge", "once": true, "do": [
+      {"say": "locker_badge"}, {"sfx": "radio_on"}, {"say": "victor_confront"}, {"sfx": "radio_off"}, {"flag": "victor_admitted"}, {"objective": "OBJ_ELEVATOR"}, {"checkpoint": true}
+    ]},
+    {"id": "res_enter", "on": "room_entered", "ref": "restricted", "once": true, "do": [
+      {"chapter": 5}, {"wait": 1.0}, {"sfx": "radio_on"}, {"say": "res_arrive"}, {"objective": "OBJ_OBSERVATION"}, {"checkpoint": true}
+    ]},
+    {"id": "patrol", "on": "zone_entered", "ref": "restricted_patrol", "once": false, "if": {"not_flags": ["patrol_done"]}, "do": [
+      {"encounter": "restricted_patrol"}, {"say": "patrol_start"}
+    ]},
+    {"id": "patrol_end", "on": "encounter_finished", "ref": "restricted_patrol", "once": true, "do": [
+      {"flag": "patrol_done"}, {"say": "patrol_after"}, {"checkpoint": true}
+    ]},
+    {"id": "obs_enter", "on": "room_entered", "ref": "observation", "once": true, "do": [
+      {"say": "obs_arrive"}, {"objective": "OBJ_FINAL_LOG"}, {"checkpoint": true}
+    ]},
+    {"id": "final_log", "on": "audio_finished", "ref": "log_jonah_final", "once": true, "do": [
+      {"flag": "jonah_final_heard"}, {"objective": "OBJ_VOICES"}, {"checkpoint": true}
+    ]},
+    {"id": "voices_done", "on": "puzzle_solved", "ref": "voices", "once": true, "do": [
+      {"sfx": "radio_on"}, {"say": "victor_confession"}, {"sfx": "radio_off"}, {"flag": "victor_confessed"}, {"sfx": "door_open"}, {"objective": "OBJ_DEEP"}, {"checkpoint": true}
+    ]},
+    {"id": "con_enter", "on": "room_entered", "ref": "containment", "once": true, "do": [
+      {"chapter": 6}, {"music": "deep_theme"}, {"say": "con_arrive"}, {"checkpoint": true}
+    ]},
+    {"id": "victor_down", "on": "zone_entered", "ref": "containment_victor", "once": true, "do": [
+      {"lock": true}, {"npc": "victor"}, {"wait": 2.0}, {"say": "victor_arrives"}, {"flag": "victor_arrived"}, {"objective": "OBJ_CHOICE"}, {"lock": false}, {"checkpoint": true}
+    ]},
+    {"id": "fuel_extra", "on": "zone_entered", "ref": "containment_victor", "once": true, "if": {"documents": ["doc_fuel_log"]}, "do": [
+      {"say": "victor_fuel_extra"}
+    ]},
+    {"id": "found", "on": "puzzle_solved", "ref": "alcoves", "once": true, "do": [
+      {"ending": "found"}
+    ]},
+    {"id": "sealed", "on": "interacted", "ref": "con_purge", "once": true, "do": [
+      {"ending": "sealed"}
+    ]},
+    {"id": "stay", "on": "interacted", "ref": "con_stay", "once": true, "do": [
+      {"ending": "stay"}
+    ]}
+  ]
+}

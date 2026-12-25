@@ -1,0 +1,42 @@
+{
+  "found": {
+    "title_key": "END_FOUND",
+    "scene": "ending_found_scene",
+    "music": "ending_found",
+    "art": "ending_found",
+    "paragraphs": [
+      "He is smaller than you expect when he comes out. He always was.",
+      "He takes your hand, and the dark comes with it: fifteen years, the knocking, the taste of the air, a voice saying seven and then not saying it for a very long time. You keep all of it. There is nobody left below to keep it for you.",
+      "Victor is waiting at the top of the stairs. It takes you both until dawn to reach the car. He asks if you're all right.",
+      "“Dad used to call me Eli,” you tell him. “You can, if you like.”",
+      "The generator runs dry on the sixteenth. Nobody refills it. In Orrin Deep there is nothing left to keep."
+    ],
+    "extra_drawings": "Seven drawings are pinned above your bed. Some weeks later you find you have made an eighth: two boys with one torch, and a sun.",
+    "extra_fuel": "Victor keeps the last fuel receipt in his wallet until April, when he no longer needs a wallet. You are with him. Neither of you has to count."
+  },
+  "sealed": {
+    "title_key": "END_SEALED",
+    "scene": "ending_sealed_scene",
+    "music": "ending_sealed",
+    "art": "ending_sealed",
+    "paragraphs": [
+      "The furnace line takes forty seconds. You hear it counting the whole way down. It reaches six.",
+      "The official story survives intact. A scientist went mad. There was a fire. Now there has been another.",
+      "Victor dies in February without once asking what you heard.",
+      "Some nights, in the wall of your flat, something knocks. One. Two.",
+      "You never wait to hear seven."
+    ]
+  },
+  "stay": {
+    "title_key": "END_STAY",
+    "scene": "ending_stay_scene",
+    "music": "ending_stay",
+    "art": "ending_stay",
+    "paragraphs": [
+      "You sit down where your father sat, and after a while something very large and very light sits down against your side.",
+      "You play until you lose track of who is counting.",
+      "Victor keeps the generator fed until the end of March. When it stops, the gatehouse radio is still switched on.",
+      "Two voices are humming through it, exactly in unison."
+    ]
+  }
+}

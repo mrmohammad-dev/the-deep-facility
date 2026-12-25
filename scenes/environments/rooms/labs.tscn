@@ -1,0 +1,355 @@
+[gd_scene load_steps=31 format=3]
+
+[ext_resource type="Script" path="res://scripts/environments/room.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/environments/blocker.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/environments/wall_lab.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/environments/ceiling.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/environments/floor_tile.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/props/lamp_ceiling.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/fx/light_radial.png" id="7"]
+[ext_resource type="Script" path="res://scripts/environments/room_light.gd" id="8"]
+[ext_resource type="Texture2D" path="res://assets/props/door_lab.png" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/door.tscn" id="10"]
+[ext_resource type="Texture2D" path="res://assets/props/sign_labs.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/props/jars.png" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/examine_point.tscn" id="13"]
+[ext_resource type="Texture2D" path="res://assets/props/cages.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/props/chair_broken.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/props/desk.png" id="16"]
+[ext_resource type="Texture2D" path="res://assets/props/paper_doc.png" id="17"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/document_pickup.tscn" id="18"]
+[ext_resource type="Texture2D" path="res://assets/props/tape_log.png" id="19"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/audio_pickup.tscn" id="20"]
+[ext_resource type="Texture2D" path="res://assets/props/table_small.png" id="21"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/splicing_kit.png" id="22"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/pickup.tscn" id="23"]
+[ext_resource type="Texture2D" path="res://assets/props/vent.png" id="24"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/drawing.png" id="25"]
+[ext_resource type="Texture2D" path="res://assets/props/papers.png" id="26"]
+[ext_resource type="Texture2D" path="res://assets/props/door_metal.png" id="27"]
+[ext_resource type="Texture2D" path="res://assets/props/sign_archives.png" id="28"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/trigger_zone.tscn" id="29"]
+[ext_resource type="Texture2D" path="res://assets/fx/dust.png" id="30"]
+
+[node name="labs" type="Node2D"]
+script = ExtResource("1")
+room_id = "labs"
+width = 2850
+ambience = "facility"
+music = ""
+floor_kind = "concrete"
+ambient_color = Color(0.4, 0.46, 0.56, 1)
+powered_color = Color(0.4, 0.46, 0.56, 1)
+
+[node name="Ambient" type="CanvasModulate" parent="."]
+color = Color(0.4, 0.46, 0.56, 1)
+
+[node name="Solid" type="Node2D" parent="."]
+
+[node name="Wallleft" type="StaticBody2D" parent="Solid"]
+position = Vector2(-30, 700)
+script = ExtResource("2")
+size = Vector2(60, 1000)
+
+[node name="Wallright" type="StaticBody2D" parent="Solid"]
+position = Vector2(2880, 700)
+script = ExtResource("2")
+size = Vector2(60, 1000)
+
+[node name="Wall" type="Sprite2D" parent="."]
+z_index = -20
+texture_repeat = 2
+position = Vector2(0, 0)
+texture = ExtResource("3")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2850, 616)
+
+[node name="Ceiling" type="Sprite2D" parent="."]
+z_index = -15
+texture_repeat = 2
+position = Vector2(0, -260)
+texture = ExtResource("4")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2850, 260)
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -10
+texture_repeat = 2
+position = Vector2(0, 616)
+texture = ExtResource("5")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2850, 104)
+
+[node name="Scenery" type="Node2D" parent="."]
+
+[node name="LampCeiling" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(420, 36)
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-55, -36)
+
+[node name="Lights" type="Node2D" parent="."]
+
+[node name="Light" type="PointLight2D" parent="Lights"]
+position = Vector2(420, 130)
+color = Color(0.66, 0.8, 1, 1)
+energy = 0.85
+texture = ExtResource("7")
+texture_scale = 2.1
+script = ExtResource("8")
+
+[node name="LampCeiling2" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(1080, 36)
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-55, -36)
+
+[node name="Light2" type="PointLight2D" parent="Lights"]
+position = Vector2(1080, 130)
+color = Color(0.66, 0.8, 1, 1)
+energy = 0.8
+texture = ExtResource("7")
+texture_scale = 2.1
+script = ExtResource("8")
+flicker = 0.8
+
+[node name="LampCeiling3" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(1760, 36)
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-55, -36)
+
+[node name="Light3" type="PointLight2D" parent="Lights"]
+position = Vector2(1760, 130)
+color = Color(0.66, 0.8, 1, 1)
+energy = 0.8
+texture = ExtResource("7")
+texture_scale = 2.1
+script = ExtResource("8")
+
+[node name="LampCeiling4" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(2460, 36)
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-55, -36)
+
+[node name="Light4" type="PointLight2D" parent="Lights"]
+position = Vector2(2460, 130)
+color = Color(0.66, 0.8, 1, 1)
+energy = 0.75
+texture = ExtResource("7")
+texture_scale = 2.1
+script = ExtResource("8")
+flicker = 0.25
+
+[node name="Light5" type="PointLight2D" parent="Lights"]
+position = Vector2(700, 500)
+color = Color(0.5, 1, 0.75, 1)
+energy = 0.6
+texture = ExtResource("7")
+texture_scale = 0.9
+script = ExtResource("8")
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="DoorLabsReception" parent="Interactables" instance=ExtResource("10")]
+position = Vector2(95, 648)
+interact_id = "door_labs_reception"
+prompt_key = "PROMPT_ENTER"
+box = Vector2(120, 260)
+art = ExtResource("9")
+art_lift = 22
+use_priority = 8
+target_room = "reception"
+target_spawn = "from_labs"
+
+[node name="SignLabs" type="Sprite2D" parent="Scenery"]
+z_index = -5
+position = Vector2(330, 330)
+texture = ExtResource("11")
+centered = false
+offset = Vector2(-119.5, -38)
+
+[node name="ExJars" parent="Interactables" instance=ExtResource("13")]
+position = Vector2(700, 648)
+interact_id = "ex_jars"
+prompt_key = "PROMPT_EXAMINE"
+box = Vector2(230, 230)
+art = ExtResource("12")
+art_lift = 22
+dialogue_key = "ex_jars"
+
+[node name="ExCages" parent="Interactables" instance=ExtResource("13")]
+position = Vector2(1150, 648)
+interact_id = "ex_cages"
+prompt_key = "PROMPT_EXAMINE"
+box = Vector2(170, 230)
+art = ExtResource("14")
+art_lift = 22
+dialogue_key = "ex_cages"
+
+[node name="ChairBroken" type="Sprite2D" parent="Scenery"]
+z_index = -5
+position = Vector2(1440, 626)
+texture = ExtResource("15")
+centered = false
+offset = Vector2(-50, -66)
+
+[node name="Desk" type="Sprite2D" parent="Scenery"]
+z_index = -5
+position = Vector2(1720, 626)
+texture = ExtResource("16")
+centered = false
+offset = Vector2(-118, -116)
+
+[node name="ReadDocMemoMimicry" parent="Interactables" instance=ExtResource("18")]
+position = Vector2(1660, 648)
+interact_id = "read_doc_memo_mimicry"
+prompt_key = "PROMPT_READ"
+box = Vector2(70, 220)
+art = ExtResource("17")
+art_lift = 138
+glint = true
+use_priority = 25
+doc_id = "doc_memo_mimicry"
+
+[node name="PlayLogOkafor1" parent="Interactables" instance=ExtResource("20")]
+position = Vector2(1780, 648)
+interact_id = "play_log_okafor_1"
+prompt_key = "PROMPT_LISTEN"
+box = Vector2(70, 220)
+art = ExtResource("19")
+art_lift = 138
+glint = true
+use_priority = 25
+log_id = "log_okafor_1"
+
+[node name="TableSmall" type="Sprite2D" parent="Scenery"]
+z_index = -5
+position = Vector2(2060, 626)
+texture = ExtResource("21")
+centered = false
+offset = Vector2(-59, -96)
+
+[node name="SplicingKit" parent="Interactables" instance=ExtResource("23")]
+position = Vector2(2060, 648)
+interact_id = "splicing_kit"
+prompt_key = "PROMPT_TAKE"
+box = Vector2(70, 220)
+art = ExtResource("22")
+art_lift = 118
+art_scale = 0.36
+glint = true
+use_priority = 30
+item_id = "splicing_kit"
+
+[node name="Vent" type="Sprite2D" parent="Scenery"]
+z_index = -5
+position = Vector2(2200, 250)
+texture = ExtResource("24")
+centered = false
+offset = Vector2(-63, -76)
+
+[node name="Desk2" type="Sprite2D" parent="Scenery"]
+z_index = -5
+position = Vector2(2330, 626)
+texture = ExtResource("16")
+centered = false
+offset = Vector2(-118, -116)
+
+[node name="ReadDocAnimalTrials" parent="Interactables" instance=ExtResource("18")]
+position = Vector2(2330, 648)
+interact_id = "read_doc_animal_trials"
+prompt_key = "PROMPT_READ"
+box = Vector2(70, 220)
+art = ExtResource("17")
+art_lift = 138
+glint = true
+use_priority = 25
+doc_id = "doc_animal_trials"
+
+[node name="Drawing5" parent="Interactables" instance=ExtResource("23")]
+position = Vector2(2510, 648)
+interact_id = "drawing_5"
+prompt_key = "PROMPT_TAKE"
+box = Vector2(70, 220)
+art = ExtResource("25")
+art_lift = 50
+art_scale = 0.36
+glint = true
+use_priority = 30
+item_id = "drawing_5"
+
+[node name="Papers" type="Sprite2D" parent="Scenery"]
+z_index = -5
+position = Vector2(1540, 646)
+texture = ExtResource("26")
+centered = false
+offset = Vector2(-75, -28)
+
+[node name="Papers2" type="Sprite2D" parent="Scenery"]
+z_index = -5
+position = Vector2(2180, 646)
+texture = ExtResource("26")
+centered = false
+offset = Vector2(-75, -28)
+
+[node name="DoorLabsArchives" parent="Interactables" instance=ExtResource("10")]
+position = Vector2(2720, 648)
+interact_id = "door_labs_archives"
+prompt_key = "PROMPT_ENTER"
+box = Vector2(120, 260)
+art = ExtResource("27")
+art_lift = 22
+use_priority = 8
+target_room = "archives"
+target_spawn = "from_labs"
+
+[node name="SignArchives" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(2720, 332)
+texture = ExtResource("28")
+centered = false
+offset = Vector2(-56.5, -38)
+
+[node name="Zones" type="Node2D" parent="."]
+
+[node name="LabsGlimpse" parent="Zones" instance=ExtResource("29")]
+position = Vector2(1400, 648)
+zone_id = "labs_glimpse"
+width = 100
+
+[node name="Dust" type="CPUParticles2D" parent="." groups=["dust"]]
+z_index = 3
+position = Vector2(1425, 300)
+amount = 95
+texture = ExtResource("30")
+lifetime = 14
+preprocess = 14
+emission_shape = 3
+emission_rect_extents = Vector2(1425, 300)
+spread = 180
+gravity = Vector2(0, 1.5)
+initial_velocity_min = 3
+initial_velocity_max = 9
+scale_amount_min = 0.25
+scale_amount_max = 0.6
+color = Color(1, 1, 1, 0.4)
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Spawns"]
+position = Vector2(200, 648)
+
+[node name="from_reception" type="Marker2D" parent="Spawns"]
+position = Vector2(200, 648)
+
+[node name="from_archives" type="Marker2D" parent="Spawns"]
+position = Vector2(2640, 648)

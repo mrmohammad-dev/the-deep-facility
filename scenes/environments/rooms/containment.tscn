@@ -1,0 +1,329 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Script" path="res://scripts/environments/room.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/environments/blocker.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/environments/cavern_far.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/environments/ceiling.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/environments/floor_rock.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/props/crystal_large.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/props/crystal_medium.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/props/crystal_small.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/props/crystal_hang.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/fx/light_radial.png" id="10"]
+[ext_resource type="Script" path="res://scripts/environments/room_light.gd" id="11"]
+[ext_resource type="Texture2D" path="res://assets/props/stair_hatch_open.png" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/door.tscn" id="13"]
+[ext_resource type="Texture2D" path="res://assets/props/purge_console.png" id="14"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/use_point.tscn" id="15"]
+[ext_resource type="Texture2D" path="res://assets/props/remains.png" id="16"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/examine_point.tscn" id="17"]
+[ext_resource type="Texture2D" path="res://assets/props/sit_stone.png" id="18"]
+[ext_resource type="Texture2D" path="res://assets/props/heart.png" id="19"]
+[ext_resource type="Texture2D" path="res://assets/props/alcove_window.png" id="20"]
+[ext_resource type="Texture2D" path="res://assets/props/alcove_door.png" id="21"]
+[ext_resource type="Texture2D" path="res://assets/props/alcove_sun.png" id="22"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/puzzle_terminal.tscn" id="23"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/trigger_zone.tscn" id="24"]
+[ext_resource type="Texture2D" path="res://assets/fx/dust.png" id="25"]
+
+[node name="containment" type="Node2D"]
+script = ExtResource("1")
+room_id = "containment"
+width = 2700
+ambience = "deep"
+music = "deep_theme"
+floor_kind = "rock"
+ambient_color = Color(0.4, 0.47, 0.62, 1)
+powered_color = Color(0.4, 0.47, 0.62, 1)
+
+[node name="Ambient" type="CanvasModulate" parent="."]
+color = Color(0.4, 0.47, 0.62, 1)
+
+[node name="Solid" type="Node2D" parent="."]
+
+[node name="Wallleft" type="StaticBody2D" parent="Solid"]
+position = Vector2(-30, 700)
+script = ExtResource("2")
+size = Vector2(60, 1000)
+
+[node name="Wallright" type="StaticBody2D" parent="Solid"]
+position = Vector2(2730, 700)
+script = ExtResource("2")
+size = Vector2(60, 1000)
+
+[node name="Cavern" type="Parallax2D" parent="."]
+z_index = -30
+scroll_scale = Vector2(0.35, 1)
+repeat_size = Vector2(1536, 0)
+repeat_times = 4
+
+[node name="Art" type="Sprite2D" parent="Cavern"]
+position = Vector2(0, -40)
+scale = Vector2(1, 1.06)
+texture = ExtResource("3")
+centered = false
+
+[node name="Above" type="Sprite2D" parent="."]
+z_index = -15
+texture_repeat = 2
+position = Vector2(0, -290)
+texture = ExtResource("4")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2700, 260)
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -10
+texture_repeat = 2
+position = Vector2(0, 616)
+texture = ExtResource("5")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2700, 104)
+
+[node name="Scenery" type="Node2D" parent="."]
+
+[node name="CrystalLarge" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(270, 626)
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-150, -340)
+
+[node name="CrystalMedium" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(1010, 626)
+texture = ExtResource("7")
+centered = false
+offset = Vector2(-90, -184)
+
+[node name="CrystalSmall" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(1330, 626)
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-54, -96)
+
+[node name="CrystalSmall2" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(1590, 626)
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-54, -96)
+flip_h = true
+
+[node name="CrystalLarge2" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(1860, 626)
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-150, -340)
+flip_h = true
+
+[node name="CrystalMedium2" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(2180, 626)
+texture = ExtResource("7")
+centered = false
+offset = Vector2(-90, -184)
+flip_h = true
+
+[node name="CrystalLarge3" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(2620, 626)
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-150, -340)
+flip_h = true
+
+[node name="CrystalHang" type="Sprite2D" parent="Scenery"]
+z_index = -7
+position = Vector2(430, 196)
+texture = ExtResource("9")
+centered = false
+offset = Vector2(-110, -200)
+
+[node name="CrystalHang2" type="Sprite2D" parent="Scenery"]
+z_index = -7
+position = Vector2(1240, 196)
+texture = ExtResource("9")
+centered = false
+offset = Vector2(-110, -200)
+
+[node name="CrystalHang3" type="Sprite2D" parent="Scenery"]
+z_index = -7
+position = Vector2(2060, 196)
+texture = ExtResource("9")
+centered = false
+offset = Vector2(-110, -200)
+
+[node name="Lights" type="Node2D" parent="."]
+
+[node name="Light" type="PointLight2D" parent="Lights"]
+position = Vector2(270, 480)
+color = Color(0.66, 0.55, 1, 1)
+energy = 0.8
+texture = ExtResource("10")
+texture_scale = 1.5
+script = ExtResource("11")
+flicker = 0.06
+
+[node name="Light2" type="PointLight2D" parent="Lights"]
+position = Vector2(1010, 520)
+color = Color(0.45, 0.82, 1, 1)
+energy = 0.7
+texture = ExtResource("10")
+texture_scale = 1.2
+script = ExtResource("11")
+flicker = 0.06
+
+[node name="Light3" type="PointLight2D" parent="Lights"]
+position = Vector2(2000, 420)
+color = Color(0.45, 0.82, 1, 1)
+energy = 1.15
+texture = ExtResource("10")
+texture_scale = 2.2
+script = ExtResource("11")
+flicker = 0.06
+
+[node name="Light4" type="PointLight2D" parent="Lights"]
+position = Vector2(2620, 480)
+color = Color(0.66, 0.55, 1, 1)
+energy = 0.8
+texture = ExtResource("10")
+texture_scale = 1.5
+script = ExtResource("11")
+flicker = 0.06
+
+[node name="Light5" type="PointLight2D" parent="Lights"]
+position = Vector2(1330, 560)
+color = Color(0.66, 0.55, 1, 1)
+energy = 0.5
+texture = ExtResource("10")
+texture_scale = 0.8
+script = ExtResource("11")
+flicker = 0.06
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="DoorContainmentObservation" parent="Interactables" instance=ExtResource("13")]
+position = Vector2(95, 648)
+interact_id = "door_containment_observation"
+prompt_key = "PROMPT_ENTER"
+box = Vector2(170, 220)
+art = ExtResource("12")
+art_lift = 22
+use_priority = 8
+target_room = "observation"
+target_spawn = "from_containment"
+
+[node name="ConPurge" parent="Interactables" instance=ExtResource("15")]
+position = Vector2(1150, 648)
+interact_id = "con_purge"
+prompt_key = "PROMPT_PURGE"
+box = Vector2(150, 220)
+art = ExtResource("14")
+art_lift = 22
+use_priority = 6
+confirm_key = "CONFIRM_PURGE"
+
+[node name="ExRemains" parent="Interactables" instance=ExtResource("17")]
+position = Vector2(1450, 648)
+interact_id = "ex_remains"
+prompt_key = "PROMPT_EXAMINE"
+box = Vector2(160, 220)
+art = ExtResource("16")
+art_lift = 22
+dialogue_key = "ex_remains"
+
+[node name="ConStay" parent="Interactables" instance=ExtResource("15")]
+position = Vector2(1680, 648)
+interact_id = "con_stay"
+prompt_key = "PROMPT_SIT"
+box = Vector2(150, 220)
+art = ExtResource("18")
+art_lift = 22
+use_priority = 6
+confirm_key = "CONFIRM_STAY"
+
+[node name="HeartLook" parent="Interactables" instance=ExtResource("17")]
+position = Vector2(2040, 648)
+interact_id = "heart_look"
+prompt_key = "PROMPT_EXAMINE"
+box = Vector2(280, 260)
+art = ExtResource("19")
+art_lift = 22
+dialogue_key = "heart_look"
+
+[node name="AlcoveWindow" type="Sprite2D" parent="Scenery"]
+z_index = -4
+position = Vector2(2330, 520)
+texture = ExtResource("20")
+centered = false
+offset = Vector2(-46, -124)
+
+[node name="AlcoveDoor" type="Sprite2D" parent="Scenery"]
+z_index = -4
+position = Vector2(2430, 560)
+texture = ExtResource("21")
+centered = false
+offset = Vector2(-46, -124)
+
+[node name="AlcoveSun" type="Sprite2D" parent="Scenery"]
+z_index = -4
+position = Vector2(2530, 520)
+texture = ExtResource("22")
+centered = false
+offset = Vector2(-46, -124)
+
+[node name="PuzzleAlcoves" parent="Interactables" instance=ExtResource("23")]
+position = Vector2(2430, 648)
+interact_id = "puzzle_alcoves"
+prompt_key = "PROMPT_SEARCH"
+box = Vector2(260, 240)
+use_priority = 10
+requires = PackedStringArray("flag:victor_arrived=heart_look")
+puzzle_id = "alcoves"
+
+[node name="Zones" type="Node2D" parent="."]
+
+[node name="ContainmentVictor" parent="Zones" instance=ExtResource("24")]
+position = Vector2(430, 648)
+zone_id = "containment_victor"
+width = 100
+
+[node name="Anchors" type="Node2D" parent="."]
+
+[node name="creature_still" type="Marker2D" parent="Anchors"]
+position = Vector2(1900, 648)
+
+[node name="victor" type="Marker2D" parent="Anchors"]
+position = Vector2(330, 648)
+
+[node name="victor_entry" type="Marker2D" parent="Anchors"]
+position = Vector2(110, 648)
+
+[node name="Dust" type="CPUParticles2D" parent="." groups=["dust"]]
+z_index = 3
+position = Vector2(1350, 300)
+amount = 90
+texture = ExtResource("25")
+lifetime = 14
+preprocess = 14
+emission_shape = 3
+emission_rect_extents = Vector2(1350, 300)
+spread = 180
+gravity = Vector2(0, 1.5)
+initial_velocity_min = 3
+initial_velocity_max = 9
+scale_amount_min = 0.25
+scale_amount_max = 0.6
+color = Color(1, 1, 1, 0.4)
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Spawns"]
+position = Vector2(200, 648)
+
+[node name="from_observation" type="Marker2D" parent="Spawns"]
+position = Vector2(200, 648)

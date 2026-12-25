@@ -1,0 +1,430 @@
+{
+"alcove_door": [
+92,
+124
+],
+"alcove_sun": [
+92,
+124
+],
+"alcove_window": [
+92,
+124
+],
+"barrel": [
+78,
+108
+],
+"batteries": [
+46,
+34
+],
+"bed_child": [
+250,
+130
+],
+"bench": [
+236,
+96
+],
+"blast_door": [
+340,
+420
+],
+"blast_door_open": [
+340,
+420
+],
+"board": [
+180,
+122
+],
+"bookshelf": [
+196,
+296
+],
+"bookshelf_open": [
+196,
+296
+],
+"breaker_panel": [
+170,
+222
+],
+"cabinet": [
+100,
+186
+],
+"cables": [
+220,
+150
+],
+"cages": [
+190,
+128
+],
+"car": [
+360,
+156
+],
+"card_reader": [
+36,
+54
+],
+"chair": [
+68,
+108
+],
+"chair_broken": [
+100,
+66
+],
+"chair_child": [
+52,
+66
+],
+"chair_procedure": [
+170,
+232
+],
+"clock": [
+64,
+64
+],
+"coat_rack": [
+108,
+236
+],
+"cot": [
+220,
+84
+],
+"crate": [
+100,
+90
+],
+"crate_big": [
+138,
+118
+],
+"crystal_hang": [
+220,
+200
+],
+"crystal_large": [
+300,
+340
+],
+"crystal_medium": [
+180,
+184
+],
+"crystal_small": [
+108,
+96
+],
+"cupboard": [
+104,
+252
+],
+"desk": [
+236,
+116
+],
+"desk_reception": [
+380,
+150
+],
+"desk_security": [
+290,
+140
+],
+"door_grate": [
+150,
+276
+],
+"door_lab": [
+172,
+286
+],
+"door_medical": [
+150,
+286
+],
+"door_metal": [
+150,
+286
+],
+"door_security": [
+150,
+286
+],
+"door_stairs": [
+150,
+286
+],
+"door_wood": [
+150,
+286
+],
+"elevator": [
+204,
+306
+],
+"elevator_lit": [
+204,
+306
+],
+"fence": [
+256,
+190
+],
+"fusebox": [
+92,
+114
+],
+"fusebox_full": [
+92,
+114
+],
+"gate": [
+236,
+326
+],
+"gate_open": [
+236,
+326
+],
+"generator": [
+372,
+236
+],
+"glasses": [
+44,
+20
+],
+"hatch_round": [
+160,
+214
+],
+"heart": [
+470,
+450
+],
+"intercom": [
+70,
+96
+],
+"jars": [
+260,
+272
+],
+"kettle": [
+46,
+48
+],
+"keypad": [
+44,
+64
+],
+"lamp_ceiling": [
+110,
+36
+],
+"lamp_dead": [
+110,
+70
+],
+"lamp_post": [
+110,
+340
+],
+"lamp_standing": [
+60,
+140
+],
+"locker": [
+76,
+240
+],
+"locker_open": [
+124,
+240
+],
+"locker_row": [
+232,
+240
+],
+"mirror": [
+90,
+132
+],
+"monitors": [
+252,
+140
+],
+"mural": [
+620,
+196
+],
+"notebook": [
+48,
+36
+],
+"paper_doc": [
+44,
+34
+],
+"papers": [
+150,
+28
+],
+"photo_family": [
+80,
+102
+],
+"pipes_low": [
+240,
+150
+],
+"plant_dead": [
+76,
+134
+],
+"portal": [
+760,
+560
+],
+"purge_console": [
+156,
+166
+],
+"recorder": [
+92,
+58
+],
+"remains": [
+190,
+180
+],
+"rubble": [
+196,
+76
+],
+"safe": [
+132,
+176
+],
+"scans": [
+290,
+168
+],
+"shelves_burned": [
+228,
+296
+],
+"sign_archives": [
+113,
+38
+],
+"sign_condemned": [
+200,
+170
+],
+"sign_exit": [
+113,
+38
+],
+"sign_labs": [
+239,
+38
+],
+"sign_lift": [
+96,
+38
+],
+"sign_medical": [
+166,
+38
+],
+"sign_observation": [
+155,
+38
+],
+"sign_offices": [
+113,
+38
+],
+"sign_power": [
+176,
+38
+],
+"sign_reception": [
+134,
+38
+],
+"sign_restricted": [
+271,
+38
+],
+"sign_security": [
+124,
+38
+],
+"sign_stairs": [
+187,
+38
+],
+"sign_storage": [
+113,
+38
+],
+"sign_tunnels": [
+155,
+38
+],
+"sit_stone": [
+140,
+58
+],
+"sleeping_bag": [
+200,
+50
+],
+"snow_drift": [
+340,
+76
+],
+"stair_hatch": [
+196,
+100
+],
+"stair_hatch_open": [
+196,
+160
+],
+"table_small": [
+118,
+96
+],
+"tape_log": [
+54,
+38
+],
+"tins": [
+82,
+60
+],
+"vent": [
+126,
+76
+],
+"whiteboard": [
+264,
+168
+],
+"window_obs": [
+480,
+232
+]
+}

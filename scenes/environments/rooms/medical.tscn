@@ -1,0 +1,292 @@
+[gd_scene load_steps=29 format=3]
+
+[ext_resource type="Script" path="res://scripts/environments/room.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/environments/blocker.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/environments/wall_medical.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/environments/ceiling.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/environments/floor_checker.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/props/lamp_ceiling.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/fx/light_radial.png" id="7"]
+[ext_resource type="Script" path="res://scripts/environments/room_light.gd" id="8"]
+[ext_resource type="Texture2D" path="res://assets/props/door_medical.png" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/door.tscn" id="10"]
+[ext_resource type="Texture2D" path="res://assets/props/sign_medical.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/props/cabinet.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/tape_damaged.png" id="13"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/pickup.tscn" id="14"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/drawing.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/props/bed_child.png" id="16"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/examine_point.tscn" id="17"]
+[ext_resource type="Texture2D" path="res://assets/props/chair_child.png" id="18"]
+[ext_resource type="Texture2D" path="res://assets/props/paper_doc.png" id="19"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/document_pickup.tscn" id="20"]
+[ext_resource type="Texture2D" path="res://assets/props/scans.png" id="21"]
+[ext_resource type="Texture2D" path="res://assets/props/mirror.png" id="22"]
+[ext_resource type="Texture2D" path="res://assets/props/table_small.png" id="23"]
+[ext_resource type="Texture2D" path="res://assets/props/recorder.png" id="24"]
+[ext_resource type="Texture2D" path="res://assets/props/chair.png" id="25"]
+[ext_resource type="Texture2D" path="res://assets/props/tape_log.png" id="26"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/audio_pickup.tscn" id="27"]
+[ext_resource type="Texture2D" path="res://assets/fx/dust.png" id="28"]
+
+[node name="medical" type="Node2D"]
+script = ExtResource("1")
+room_id = "medical"
+width = 2200
+ambience = "medical"
+music = ""
+floor_kind = "concrete"
+ambient_color = Color(0.5, 0.53, 0.62, 1)
+powered_color = Color(0.5, 0.53, 0.62, 1)
+
+[node name="Ambient" type="CanvasModulate" parent="."]
+color = Color(0.5, 0.53, 0.62, 1)
+
+[node name="Solid" type="Node2D" parent="."]
+
+[node name="Wallleft" type="StaticBody2D" parent="Solid"]
+position = Vector2(-30, 700)
+script = ExtResource("2")
+size = Vector2(60, 1000)
+
+[node name="Wallright" type="StaticBody2D" parent="Solid"]
+position = Vector2(2230, 700)
+script = ExtResource("2")
+size = Vector2(60, 1000)
+
+[node name="Wall" type="Sprite2D" parent="."]
+z_index = -20
+texture_repeat = 2
+position = Vector2(0, 0)
+texture = ExtResource("3")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2200, 616)
+
+[node name="Ceiling" type="Sprite2D" parent="."]
+z_index = -15
+texture_repeat = 2
+position = Vector2(0, -260)
+texture = ExtResource("4")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2200, 260)
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -10
+texture_repeat = 2
+position = Vector2(0, 616)
+texture = ExtResource("5")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2200, 104)
+
+[node name="Scenery" type="Node2D" parent="."]
+
+[node name="LampCeiling" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(400, 36)
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-55, -36)
+
+[node name="Lights" type="Node2D" parent="."]
+
+[node name="Light" type="PointLight2D" parent="Lights"]
+position = Vector2(400, 130)
+color = Color(0.9, 0.94, 1, 1)
+energy = 0.7
+texture = ExtResource("7")
+texture_scale = 2.1
+script = ExtResource("8")
+
+[node name="LampCeiling2" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(930, 36)
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-55, -36)
+
+[node name="Light2" type="PointLight2D" parent="Lights"]
+position = Vector2(930, 130)
+color = Color(0.9, 0.94, 1, 1)
+energy = 0.85
+texture = ExtResource("7")
+texture_scale = 2.1
+script = ExtResource("8")
+flicker = 0.3
+
+[node name="LampCeiling3" type="Sprite2D" parent="Scenery"]
+z_index = -6
+position = Vector2(1660, 36)
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-55, -36)
+
+[node name="Light3" type="PointLight2D" parent="Lights"]
+position = Vector2(1660, 130)
+color = Color(0.9, 0.94, 1, 1)
+energy = 0.75
+texture = ExtResource("7")
+texture_scale = 2.1
+script = ExtResource("8")
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="DoorMedicalReception" parent="Interactables" instance=ExtResource("10")]
+position = Vector2(95, 648)
+interact_id = "door_medical_reception"
+prompt_key = "PROMPT_ENTER"
+box = Vector2(120, 260)
+art = ExtResource("9")
+art_lift = 22
+use_priority = 8
+target_room = "reception"
+target_spawn = "from_medical"
+
+[node name="SignMedical" type="Sprite2D" parent="Scenery"]
+z_index = -5
+position = Vector2(300, 330)
+texture = ExtResource("11")
+centered = false
+offset = Vector2(-83, -38)
+
+[node name="Cabinet" type="Sprite2D" parent="Scenery"]
+z_index = -5
+position = Vector2(520, 626)
+texture = ExtResource("12")
+centered = false
+offset = Vector2(-50, -186)
+
+[node name="TapeDamaged" parent="Interactables" instance=ExtResource("14")]
+position = Vector2(520, 648)
+interact_id = "tape_damaged"
+prompt_key = "PROMPT_TAKE"
+box = Vector2(70, 220)
+art = ExtResource("13")
+art_lift = 208
+art_scale = 0.36
+glint = true
+use_priority = 30
+item_id = "tape_damaged"
+
+[node name="Drawing3" parent="Interactables" instance=ExtResource("14")]
+position = Vector2(690, 648)
+interact_id = "drawing_3"
+prompt_key = "PROMPT_TAKE"
+box = Vector2(70, 220)
+art = ExtResource("15")
+art_lift = 130
+art_scale = 0.36
+glint = true
+use_priority = 30
+item_id = "drawing_3"
+
+[node name="ExBed" parent="Interactables" instance=ExtResource("17")]
+position = Vector2(920, 648)
+interact_id = "ex_bed"
+prompt_key = "PROMPT_EXAMINE"
+box = Vector2(200, 200)
+art = ExtResource("16")
+art_lift = 22
+dialogue_key = "ex_bed"
+
+[node name="ChairChild" type="Sprite2D" parent="Scenery"]
+z_index = -5
+position = Vector2(1100, 626)
+texture = ExtResource("18")
+centered = false
+offset = Vector2(-26, -66)
+
+[node name="ReadDocPetraNotes" parent="Interactables" instance=ExtResource("20")]
+position = Vector2(1180, 648)
+interact_id = "read_doc_petra_notes"
+prompt_key = "PROMPT_READ"
+box = Vector2(70, 220)
+art = ExtResource("19")
+art_lift = 80
+glint = true
+use_priority = 25
+doc_id = "doc_petra_notes"
+
+[node name="Scans" type="Sprite2D" parent="Scenery"]
+z_index = -5
+position = Vector2(1150, 380)
+texture = ExtResource("21")
+centered = false
+offset = Vector2(-145, -168)
+
+[node name="ExMirror" parent="Interactables" instance=ExtResource("17")]
+position = Vector2(1360, 648)
+interact_id = "ex_mirror"
+prompt_key = "PROMPT_EXAMINE"
+box = Vector2(90, 230)
+art = ExtResource("22")
+art_lift = 228
+dialogue_key = "ex_mirror"
+
+[node name="TableSmall" type="Sprite2D" parent="Scenery"]
+z_index = -5
+position = Vector2(1660, 626)
+texture = ExtResource("23")
+centered = false
+offset = Vector2(-59, -96)
+
+[node name="MedRecorder" parent="Interactables" instance=ExtResource("17")]
+position = Vector2(1660, 648)
+interact_id = "med_recorder"
+prompt_key = "PROMPT_USE"
+box = Vector2(100, 230)
+art = ExtResource("24")
+art_lift = 118
+use_priority = 20
+requires = PackedStringArray("!flag:lullaby_heard=ex_recorder_done", "!item:tape_damaged=ex_recorder_broken_tape", "item:tape_lullaby=ex_recorder_empty")
+dialogue_key = ""
+
+[node name="Chair" type="Sprite2D" parent="Scenery"]
+z_index = -5
+position = Vector2(1890, 626)
+texture = ExtResource("25")
+centered = false
+offset = Vector2(-34, -108)
+
+[node name="PlayLogOkafor2" parent="Interactables" instance=ExtResource("27")]
+position = Vector2(1890, 648)
+interact_id = "play_log_okafor_2"
+prompt_key = "PROMPT_LISTEN"
+box = Vector2(70, 220)
+art = ExtResource("26")
+art_lift = 70
+glint = true
+use_priority = 25
+log_id = "log_okafor_2"
+
+[node name="Anchors" type="Node2D" parent="."]
+
+[node name="memory" type="Marker2D" parent="Anchors"]
+position = Vector2(900, 648)
+
+[node name="Dust" type="CPUParticles2D" parent="." groups=["dust"]]
+z_index = 3
+position = Vector2(1100, 300)
+amount = 73
+texture = ExtResource("28")
+lifetime = 14
+preprocess = 14
+emission_shape = 3
+emission_rect_extents = Vector2(1100, 300)
+spread = 180
+gravity = Vector2(0, 1.5)
+initial_velocity_min = 3
+initial_velocity_max = 9
+scale_amount_min = 0.25
+scale_amount_max = 0.6
+color = Color(1, 1, 1, 0.4)
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Spawns"]
+position = Vector2(200, 648)
+
+[node name="from_reception" type="Marker2D" parent="Spawns"]
+position = Vector2(200, 648)
