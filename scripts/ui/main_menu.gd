@@ -59,7 +59,7 @@ func _fill() -> void:
 
 
 func _focus() -> void:
-	if _screen == null and _buttons.get_child_count() > 0:
+	if _screen == null and is_inside_tree() and _buttons.get_child_count() > 0:
 		_buttons.get_child(0).grab_focus()
 
 

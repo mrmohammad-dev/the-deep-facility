@@ -162,7 +162,7 @@ func _draw_pad() -> void:
 		var spec: Array = _buttons[button_name]
 		var centre: Vector2 = spec[0]
 		var radius: float = spec[1]
-		var held := _fingers.values().has(button_name) or (button_name == "duck" and _crouching)
+		var held: bool = _fingers.values().has(button_name) or (button_name == "duck" and _crouching)
 		var ring := LIT if held else Color(0.7, 0.74, 0.86)
 		_pad.draw_circle(centre, radius, Color(0.04, 0.05, 0.08, alpha * 0.72))
 		_pad.draw_arc(centre, radius, 0.0, TAU, 40, Color(ring, alpha), 2.5, true)
