@@ -20,8 +20,9 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
 
-func _on_body_entered(_body: Node2D) -> void:
-	if _fired:
+func _on_body_entered(body: Node2D) -> void:
+	# A body just teleported away is still at its old place for one physics step.
+	if _fired or absf(body.global_position.x - global_position.x) > width / 2.0 + 80.0:
 		return
 	_fired = true
 	_report.call_deferred()
