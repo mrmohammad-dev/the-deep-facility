@@ -1,0 +1,73 @@
+{
+  "log_okafor_1": {
+    "title": "Okafor — private recording",
+    "date": "4 October 2011",
+    "lines": [
+      {"s": "okafor", "t": "Jonah. I'm recording this because you've stopped answering your door."},
+      {"s": "okafor", "t": "This is not a trial. This is your son on a table with a cable behind his ear."},
+      {"s": "okafor", "t": "You cannot give consent for him to this. No one can. Not even a father."},
+      {"s": "okafor", "t": "I have until Friday before I take it to the board. Please don't make me."}
+    ]
+  },
+  "log_sayle": {
+    "title": "Director's dictation",
+    "date": "12 November 2011",
+    "lines": [
+      {"s": "sayle", "t": "Memo to the board, strictly private."},
+      {"s": "sayle", "t": "The Marsh procedure works. I'd like you to sit with that for a moment."},
+      {"s": "sayle", "t": "A mind can be read, mended, and written back. And a copy stays behind. Ours."},
+      {"s": "sayle", "t": "We will not allow one grieving man to decide what happens to the most valuable object on Earth."}
+    ]
+  },
+  "log_okafor_2": {
+    "title": "Okafor — day eleven",
+    "date": "14 October 2011",
+    "lines": [
+      {"s": "okafor", "t": "Day eleven. I didn't go to the board. I'm helping him. God help me."},
+      {"s": "okafor", "t": "The lesions in the pattern are closing. I've never seen anything like it."},
+      {"s": "okafor", "t": "It answers when you speak near it. This afternoon it asked me if I had any grapes."},
+      {"s": "okafor", "t": "Jonah laughed until he cried. Then he just cried."}
+    ]
+  },
+  "log_ortiz": {
+    "title": "Ortiz — voice note",
+    "date": "20 October 2011",
+    "lines": [
+      {"s": "ortiz", "t": "Me again, for the file nobody reads. Seven knocks in the shaft. Always seven."},
+      {"s": "ortiz", "t": "Here's the thing. It comes toward a torch. Off, it just listens. On, it comes."},
+      {"s": "ortiz", "t": "Like somebody waiting to be looked for."}
+    ]
+  },
+  "log_lullaby": {
+    "title": "Cassette: “The Seventh Morning”",
+    "date": "2007",
+    "lines": [
+      {"s": "clara", "t": "Again? All right. Last time."},
+      {"s": "clara", "t": "(She sings. It counts from one to seven.)"},
+      {"s": "child", "t": "Seven!"},
+      {"s": "clara", "t": "Seven is morning. And what does morning do?"},
+      {"s": "child", "t": "It finds you."}
+    ]
+  },
+  "log_jonah_day40": {
+    "title": "Jonah — day forty",
+    "date": "12 November 2011",
+    "lines": [
+      {"s": "jonah", "t": "Day forty. It worked. He's awake. He's asking for juice and complaining about the straps."},
+      {"s": "jonah", "t": "His hands are steady. He did up his own buttons."},
+      {"s": "jonah", "t": "And downstairs he's asking why I've gone."},
+      {"s": "jonah", "t": "I didn't make a copy of my son. I made my son twice. There isn't a spare."}
+    ]
+  },
+  "log_jonah_final": {
+    "title": "Jonah — last recording",
+    "date": "About 6 December 2011",
+    "lines": [
+      {"s": "jonah", "t": "If you're hearing this, someone opened the door. I hope it's Vic. I hope it isn't anyone from the company."},
+      {"s": "jonah", "t": "El— ... No. You're not Vic. Are you? You'd be grown by now."},
+      {"s": "jonah", "t": "Eli. Upstairs Eli. None of this was your doing. You don't owe either of us anything."},
+      {"s": "jonah", "t": "But he's very good at hiding, and I told him not to come out until he was found."},
+      {"s": "jonah", "t": "I can't get up. So. If you can bear to. Count to seven. And go and find your brother."}
+    ]
+  }
+}

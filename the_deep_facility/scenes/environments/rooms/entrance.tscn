@@ -1,0 +1,357 @@
+[gd_scene load_steps=29 format=3]
+
+[ext_resource type="Script" path="res://scripts/environments/room.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/environments/blocker.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/environments/sky.png" id="3"]
+[ext_resource type="Shader" path="res://shaders/unlit_boost.gdshader" id="4"]
+[ext_resource type="Texture2D" path="res://assets/environments/mountains.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/environments/pines.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/environments/floor_snow.png" id="7"]
+[ext_resource type="Shader" path="res://shaders/rim.gdshader" id="8"]
+[ext_resource type="Texture2D" path="res://assets/props/portal.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/props/fence.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/fx/shadow.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/props/lamp_post.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/fx/light_radial.png" id="13"]
+[ext_resource type="Script" path="res://scripts/environments/room_light.gd" id="14"]
+[ext_resource type="Texture2D" path="res://assets/props/snow_drift.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/props/car.png" id="16"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/examine_point.tscn" id="17"]
+[ext_resource type="Texture2D" path="res://assets/props/sign_condemned.png" id="18"]
+[ext_resource type="Texture2D" path="res://assets/props/blast_door_open.png" id="19"]
+[ext_resource type="Texture2D" path="res://assets/props/blast_door.png" id="20"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/door.tscn" id="21"]
+[ext_resource type="Texture2D" path="res://assets/props/card_reader.png" id="22"]
+[ext_resource type="Texture2D" path="res://assets/fx/dust.png" id="23"]
+[ext_resource type="Texture2D" path="res://assets/environments/deep/top_snow.png" id="24"]
+[ext_resource type="Texture2D" path="res://assets/environments/deep/bottom_snow.png" id="25"]
+[ext_resource type="Texture2D" path="res://assets/fx/mist.png" id="26"]
+
+[sub_resource type="ShaderMaterial" id="boost"]
+shader = ExtResource("4")
+shader_parameter/boost = Vector3(1.471, 1.351, 1.087)
+
+[sub_resource type="ShaderMaterial" id="rim"]
+shader = ExtResource("8")
+shader_parameter/cool = Color(0.62, 0.78, 1, 0.8)
+
+[node name="entrance" type="Node2D"]
+script = ExtResource("1")
+room_id = "entrance"
+width = 2400
+ambience = "exterior"
+music = ""
+floor_kind = "snow"
+ambient_color = Color(0.68, 0.74, 0.92, 1)
+powered_color = Color(0.68, 0.74, 0.92, 1)
+rim_color = Color(0.62, 0.78, 1, 1)
+
+[node name="Ambient" type="CanvasModulate" parent="."]
+color = Color(0.68, 0.74, 0.92, 1)
+
+[node name="Solid" type="Node2D" parent="."]
+
+[node name="Wallleft" type="StaticBody2D" parent="Solid"]
+position = Vector2(-30, 700)
+script = ExtResource("2")
+size = Vector2(60, 1000)
+
+[node name="Wallright" type="StaticBody2D" parent="Solid"]
+position = Vector2(2430, 700)
+script = ExtResource("2")
+size = Vector2(60, 1000)
+
+[node name="Sky" type="Parallax2D" parent="."]
+z_index = -40
+scroll_scale = Vector2(0.04, 1)
+repeat_size = Vector2(1280, 0)
+repeat_times = 4
+
+[node name="Art" type="Sprite2D" parent="Sky"]
+position = Vector2(0, -260)
+scale = Vector2(1, 1.37)
+texture = ExtResource("3")
+centered = false
+light_mask = 0
+material = SubResource("boost")
+
+[node name="Mountains" type="Parallax2D" parent="."]
+z_index = -36
+scroll_scale = Vector2(0.14, 1)
+repeat_size = Vector2(1536, 0)
+repeat_times = 4
+
+[node name="Art" type="Sprite2D" parent="Mountains"]
+position = Vector2(0, 118)
+scale = Vector2(1, 1)
+texture = ExtResource("5")
+centered = false
+light_mask = 0
+material = SubResource("boost")
+
+[node name="Pines" type="Parallax2D" parent="."]
+z_index = -32
+scroll_scale = Vector2(0.34, 1)
+repeat_size = Vector2(1536, 0)
+repeat_times = 4
+
+[node name="Art" type="Sprite2D" parent="Pines"]
+position = Vector2(0, 232)
+scale = Vector2(1, 1)
+texture = ExtResource("6")
+centered = false
+light_mask = 0
+material = SubResource("boost")
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -10
+texture_repeat = 2
+position = Vector2(0, 616)
+texture = ExtResource("7")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2400, 104)
+
+[node name="Scenery" type="Node2D" parent="."]
+
+[node name="Portal" type="Sprite2D" parent="Scenery"]
+z_index = -9
+material = SubResource("rim")
+position = Vector2(1900, 642)
+texture = ExtResource("9")
+centered = false
+offset = Vector2(-380, -560)
+
+[node name="Fence" type="Sprite2D" parent="Scenery"]
+z_index = -5
+material = SubResource("rim")
+position = Vector2(940, 626)
+texture = ExtResource("10")
+centered = false
+offset = Vector2(-128, -190)
+
+[node name="Shadows" type="Node2D" parent="."]
+
+[node name="Shadow" type="Sprite2D" parent="Shadows"]
+z_index = -7
+modulate = Color(1, 1, 1, 0.85)
+position = Vector2(940, 624)
+scale = Vector2(1.2, 1.1)
+texture = ExtResource("11")
+
+[node name="Fence2" type="Sprite2D" parent="Scenery"]
+z_index = -5
+material = SubResource("rim")
+position = Vector2(1196, 626)
+texture = ExtResource("10")
+centered = false
+offset = Vector2(-128, -190)
+
+[node name="Shadow2" type="Sprite2D" parent="Shadows"]
+z_index = -7
+modulate = Color(1, 1, 1, 0.85)
+position = Vector2(1196, 624)
+scale = Vector2(1.2, 1.1)
+texture = ExtResource("11")
+
+[node name="LampPost" type="Sprite2D" parent="Scenery"]
+z_index = -6
+material = SubResource("rim")
+position = Vector2(1330, 626)
+texture = ExtResource("12")
+centered = false
+offset = Vector2(-55, -340)
+
+[node name="Shadow3" type="Sprite2D" parent="Shadows"]
+z_index = -7
+modulate = Color(1, 1, 1, 0.85)
+position = Vector2(1330, 624)
+scale = Vector2(0.516, 0.5)
+texture = ExtResource("11")
+
+[node name="Lights" type="Node2D" parent="."]
+
+[node name="Light" type="PointLight2D" parent="Lights"]
+position = Vector2(1330, 330)
+color = Color(1, 0.84, 0.58, 1)
+energy = 1.25
+texture = ExtResource("13")
+texture_scale = 2.1
+script = ExtResource("14")
+flicker = 0.25
+
+[node name="Light2" type="PointLight2D" parent="Lights"]
+position = Vector2(1900, 300)
+color = Color(0.66, 0.8, 1, 1)
+energy = 0.55
+texture = ExtResource("13")
+texture_scale = 1.8
+script = ExtResource("14")
+
+[node name="Light3" type="PointLight2D" parent="Lights"]
+position = Vector2(2092, 470)
+color = Color(0.5, 1, 0.6, 1)
+energy = 0.8
+texture = ExtResource("13")
+texture_scale = 0.45
+script = ExtResource("14")
+
+[node name="Light4" type="PointLight2D" parent="Lights"]
+position = Vector2(330, 470)
+color = Color(1, 0.84, 0.58, 1)
+energy = 0.5
+texture = ExtResource("13")
+texture_scale = 1.2
+script = ExtResource("14")
+
+[node name="SnowDrift" type="Sprite2D" parent="Scenery"]
+z_index = 4
+material = SubResource("rim")
+position = Vector2(560, 652)
+texture = ExtResource("15")
+centered = false
+offset = Vector2(-170, -76)
+
+[node name="SnowDrift2" type="Sprite2D" parent="Scenery"]
+z_index = 4
+material = SubResource("rim")
+position = Vector2(1420, 652)
+texture = ExtResource("15")
+centered = false
+offset = Vector2(-170, -76)
+
+[node name="SnowDrift3" type="Sprite2D" parent="Scenery"]
+z_index = 4
+material = SubResource("rim")
+position = Vector2(2300, 652)
+texture = ExtResource("15")
+centered = false
+offset = Vector2(-170, -76)
+
+[node name="Shadow4" type="Sprite2D" parent="Shadows"]
+z_index = -7
+modulate = Color(1, 1, 1, 0.85)
+position = Vector2(360, 624)
+scale = Vector2(1.688, 1.1)
+texture = ExtResource("11")
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="ExCar" parent="Interactables" instance=ExtResource("17")]
+position = Vector2(360, 648)
+interact_id = "ex_car"
+prompt_key = "PROMPT_EXAMINE"
+box = Vector2(300, 180)
+art = ExtResource("16")
+art_lift = 22
+art_material = SubResource("rim")
+dialogue_key = "ex_car"
+
+[node name="Shadow5" type="Sprite2D" parent="Shadows"]
+z_index = -7
+modulate = Color(1, 1, 1, 0.85)
+position = Vector2(760, 624)
+scale = Vector2(0.938, 0.87)
+texture = ExtResource("11")
+
+[node name="ExSign" parent="Interactables" instance=ExtResource("17")]
+position = Vector2(760, 648)
+interact_id = "ex_sign"
+prompt_key = "PROMPT_EXAMINE"
+box = Vector2(170, 220)
+art = ExtResource("18")
+art_lift = 22
+art_material = SubResource("rim")
+dialogue_key = "ex_sign"
+
+[node name="ExBlastdoor" parent="Interactables" instance=ExtResource("17")]
+position = Vector2(1600, 648)
+interact_id = "ex_blastdoor"
+prompt_key = "PROMPT_EXAMINE"
+box = Vector2(90, 230)
+dialogue_key = "ex_blastdoor"
+
+[node name="DoorEntranceSecurity" parent="Interactables" instance=ExtResource("21")]
+position = Vector2(1900, 648)
+interact_id = "door_entrance_security"
+prompt_key = "PROMPT_ENTER"
+box = Vector2(230, 300)
+art = ExtResource("20")
+art_lift = 22
+art_material = SubResource("rim")
+use_priority = 8
+requires = PackedStringArray("flag:gate_opened=door_needs_card")
+target_room = "security"
+target_spawn = "from_entrance"
+open_art = ExtResource("19")
+open_flag = "gate_opened"
+
+[node name="EntranceReader" parent="Interactables" instance=ExtResource("17")]
+position = Vector2(2096, 648)
+interact_id = "entrance_reader"
+prompt_key = "PROMPT_USE"
+box = Vector2(70, 230)
+art = ExtResource("22")
+art_lift = 150
+art_material = SubResource("rim")
+use_priority = 20
+requires = PackedStringArray("item:card_jonah=door_needs_card")
+disabled_if_flags = PackedStringArray("gate_opened")
+dialogue_key = ""
+
+[node name="Snow" type="CPUParticles2D" parent="." groups=["dust"]]
+z_index = 6
+position = Vector2(1200, -120)
+amount = 320
+texture = ExtResource("23")
+lifetime = 11
+preprocess = 11
+emission_shape = 3
+emission_rect_extents = Vector2(1400, 20)
+direction = Vector2(-0.3, 1)
+spread = 12
+gravity = Vector2(-4, 9)
+initial_velocity_min = 45
+initial_velocity_max = 90
+scale_amount_min = 0.25
+scale_amount_max = 0.75
+color = Color(0.9, 0.93, 1, 0.85)
+
+[node name="Front" type="Parallax2D" parent="." groups=["fx"]]
+z_index = 10
+scroll_scale = Vector2(1.22, 1)
+repeat_size = Vector2(1536, 0)
+repeat_times = 4
+
+[node name="Top" type="Sprite2D" parent="Front"]
+light_mask = 0
+position = Vector2(0, -240)
+texture = ExtResource("24")
+centered = false
+
+[node name="Bottom" type="Sprite2D" parent="Front"]
+light_mask = 0
+position = Vector2(0, 604)
+texture = ExtResource("25")
+centered = false
+
+[node name="Mist" type="Parallax2D" parent="." groups=["fx"]]
+z_index = 6
+scroll_scale = Vector2(1, 1)
+autoscroll = Vector2(12, 0)
+repeat_size = Vector2(1024, 0)
+repeat_times = 4
+
+[node name="Art" type="Sprite2D" parent="Mist"]
+modulate = Color(0.62, 0.78, 1, 0.22)
+position = Vector2(0, 500)
+texture = ExtResource("26")
+centered = false
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Spawns"]
+position = Vector2(190, 648)
+
+[node name="from_security" type="Marker2D" parent="Spawns"]
+position = Vector2(1860, 648)

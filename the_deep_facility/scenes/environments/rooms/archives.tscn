@@ -1,0 +1,527 @@
+[gd_scene load_steps=40 format=3]
+
+[ext_resource type="Script" path="res://scripts/environments/room.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/environments/blocker.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/environments/deep/wall_archive.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/environments/deep/bay_archive_l.png" id="4"]
+[ext_resource type="CanvasItemMaterial" path="res://assets/fx/additive.tres" id="5"]
+[ext_resource type="Texture2D" path="res://assets/fx/glow.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/environments/deep/bay_archive_m.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/environments/ceiling.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/environments/floor_wood.png" id="9"]
+[ext_resource type="Shader" path="res://shaders/rim.gdshader" id="10"]
+[ext_resource type="Texture2D" path="res://assets/props/lamp_ceiling.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/fx/light_radial.png" id="12"]
+[ext_resource type="Script" path="res://scripts/environments/room_light.gd" id="13"]
+[ext_resource type="CanvasItemMaterial" path="res://assets/fx/additive_unshaded.tres" id="14"]
+[ext_resource type="Texture2D" path="res://assets/fx/shaft.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/fx/core.png" id="16"]
+[ext_resource type="Texture2D" path="res://assets/props/door_metal.png" id="17"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/door.tscn" id="18"]
+[ext_resource type="Texture2D" path="res://assets/props/shelves_burned.png" id="19"]
+[ext_resource type="Texture2D" path="res://assets/fx/shadow.png" id="20"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/examine_point.tscn" id="21"]
+[ext_resource type="Texture2D" path="res://assets/props/rubble.png" id="22"]
+[ext_resource type="Texture2D" path="res://assets/props/paper_doc.png" id="23"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/document_pickup.tscn" id="24"]
+[ext_resource type="Texture2D" path="res://assets/props/papers.png" id="25"]
+[ext_resource type="Texture2D" path="res://assets/props/cabinet.png" id="26"]
+[ext_resource type="Texture2D" path="res://assets/props/safe.png" id="27"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/puzzle_terminal.tscn" id="28"]
+[ext_resource type="Texture2D" path="res://assets/props/batteries.png" id="29"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/battery_pickup.tscn" id="30"]
+[ext_resource type="Texture2D" path="res://assets/environments/deep/far_stacks.png" id="31"]
+[ext_resource type="Shader" path="res://shaders/unlit_boost.gdshader" id="32"]
+[ext_resource type="Texture2D" path="res://assets/environments/deep/top_dusty.png" id="33"]
+[ext_resource type="Texture2D" path="res://assets/environments/deep/bottom_dusty.png" id="34"]
+[ext_resource type="Texture2D" path="res://assets/fx/mist.png" id="35"]
+[ext_resource type="Texture2D" path="res://assets/fx/mote.png" id="36"]
+[ext_resource type="Texture2D" path="res://assets/fx/dust.png" id="37"]
+
+[sub_resource type="ShaderMaterial" id="rim"]
+shader = ExtResource("10")
+shader_parameter/cool = Color(0.96, 0.74, 0.46, 0.8)
+
+[sub_resource type="ShaderMaterial" id="boost"]
+shader = ExtResource("32")
+shader_parameter/boost = Vector3(2, 2.222, 1.923)
+
+[node name="archives" type="Node2D"]
+script = ExtResource("1")
+room_id = "archives"
+width = 2000
+ambience = "facility"
+music = ""
+floor_kind = "wood"
+ambient_color = Color(0.5, 0.45, 0.52, 1)
+powered_color = Color(0.5, 0.45, 0.52, 1)
+rim_color = Color(0.96, 0.74, 0.46, 1)
+
+[node name="Ambient" type="CanvasModulate" parent="."]
+color = Color(0.5, 0.45, 0.52, 1)
+
+[node name="Solid" type="Node2D" parent="."]
+
+[node name="Wallleft" type="StaticBody2D" parent="Solid"]
+position = Vector2(-30, 700)
+script = ExtResource("2")
+size = Vector2(60, 1000)
+
+[node name="Wallright" type="StaticBody2D" parent="Solid"]
+position = Vector2(2030, 700)
+script = ExtResource("2")
+size = Vector2(60, 1000)
+
+[node name="Wall" type="Sprite2D" parent="."]
+z_index = -20
+texture_repeat = 2
+position = Vector2(0, 0)
+texture = ExtResource("3")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 280, 616)
+
+[node name="Wall2" type="Sprite2D" parent="."]
+z_index = -20
+texture_repeat = 2
+position = Vector2(840, 0)
+texture = ExtResource("3")
+centered = false
+region_enabled = true
+region_rect = Rect2(840, 0, 80, 616)
+
+[node name="Wall3" type="Sprite2D" parent="."]
+z_index = -20
+texture_repeat = 2
+position = Vector2(1480, 0)
+texture = ExtResource("3")
+centered = false
+region_enabled = true
+region_rect = Rect2(1480, 0, 90, 616)
+
+[node name="Bay" type="Sprite2D" parent="."]
+z_index = -20
+position = Vector2(280, 0)
+texture = ExtResource("4")
+centered = false
+
+[node name="Spill" type="Sprite2D" parent="." groups=["fx"]]
+z_index = -18
+light_mask = 0
+material = ExtResource("5")
+modulate = Color(0.96, 0.74, 0.46, 0.13)
+position = Vector2(560, 330)
+scale = Vector2(2.39, 1.7)
+texture = ExtResource("6")
+
+[node name="Bay2" type="Sprite2D" parent="."]
+z_index = -20
+position = Vector2(920, 0)
+texture = ExtResource("4")
+centered = false
+
+[node name="Spill2" type="Sprite2D" parent="." groups=["fx"]]
+z_index = -18
+light_mask = 0
+material = ExtResource("5")
+modulate = Color(0.96, 0.74, 0.46, 0.13)
+position = Vector2(1200, 330)
+scale = Vector2(2.39, 1.7)
+texture = ExtResource("6")
+
+[node name="Bay3" type="Sprite2D" parent="."]
+z_index = -20
+position = Vector2(1570, 0)
+texture = ExtResource("7")
+centered = false
+
+[node name="Spill3" type="Sprite2D" parent="." groups=["fx"]]
+z_index = -18
+light_mask = 0
+material = ExtResource("5")
+modulate = Color(0.96, 0.74, 0.46, 0.13)
+position = Vector2(1800, 330)
+scale = Vector2(1.73, 1.7)
+texture = ExtResource("6")
+
+[node name="Ceiling" type="Sprite2D" parent="."]
+z_index = -15
+texture_repeat = 2
+position = Vector2(0, -260)
+texture = ExtResource("8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2000, 260)
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -10
+texture_repeat = 2
+position = Vector2(0, 616)
+texture = ExtResource("9")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2000, 104)
+
+[node name="Scenery" type="Node2D" parent="."]
+
+[node name="LampCeiling" type="Sprite2D" parent="Scenery"]
+z_index = -6
+material = SubResource("rim")
+position = Vector2(420, 36)
+texture = ExtResource("11")
+centered = false
+offset = Vector2(-55, -36)
+
+[node name="Lights" type="Node2D" parent="."]
+
+[node name="Light" type="PointLight2D" parent="Lights"]
+position = Vector2(420, 130)
+color = Color(1, 0.84, 0.58, 1)
+energy = 0.8
+texture = ExtResource("12")
+texture_scale = 2.1
+script = ExtResource("13")
+
+[node name="Shaft" type="Sprite2D" parent="Lights/Light" groups=["fx"]]
+z_index = 1
+material = ExtResource("14")
+modulate = Color(1, 0.84, 0.58, 0.2)
+position = Vector2(-180, -94)
+scale = Vector2(1, 1)
+texture = ExtResource("15")
+centered = false
+
+[node name="Halo" type="Sprite2D" parent="Lights/Light" groups=["fx"]]
+z_index = 1
+material = ExtResource("14")
+modulate = Color(1, 0.84, 0.58, 0.3)
+position = Vector2(0, -94)
+scale = Vector2(1.2, 0.8)
+texture = ExtResource("6")
+
+[node name="Core" type="Sprite2D" parent="Lights/Light"]
+z_index = 0
+material = ExtResource("14")
+modulate = Color(1, 0.84, 0.58, 0.9)
+position = Vector2(0, -95)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("16")
+
+[node name="LampCeiling2" type="Sprite2D" parent="Scenery"]
+z_index = -6
+material = SubResource("rim")
+position = Vector2(1050, 36)
+texture = ExtResource("11")
+centered = false
+offset = Vector2(-55, -36)
+
+[node name="Light2" type="PointLight2D" parent="Lights"]
+position = Vector2(1050, 130)
+color = Color(1, 0.84, 0.58, 1)
+energy = 0.6
+texture = ExtResource("12")
+texture_scale = 2.1
+script = ExtResource("13")
+flicker = 0.6
+
+[node name="Shaft" type="Sprite2D" parent="Lights/Light2" groups=["fx"]]
+z_index = 1
+material = ExtResource("14")
+modulate = Color(1, 0.84, 0.58, 0.2)
+position = Vector2(-180, -94)
+scale = Vector2(1, 1)
+texture = ExtResource("15")
+centered = false
+
+[node name="Halo" type="Sprite2D" parent="Lights/Light2" groups=["fx"]]
+z_index = 1
+material = ExtResource("14")
+modulate = Color(1, 0.84, 0.58, 0.3)
+position = Vector2(0, -94)
+scale = Vector2(1.2, 0.8)
+texture = ExtResource("6")
+
+[node name="Core" type="Sprite2D" parent="Lights/Light2"]
+z_index = 0
+material = ExtResource("14")
+modulate = Color(1, 0.84, 0.58, 0.9)
+position = Vector2(0, -95)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("16")
+
+[node name="LampCeiling3" type="Sprite2D" parent="Scenery"]
+z_index = -6
+material = SubResource("rim")
+position = Vector2(1660, 36)
+texture = ExtResource("11")
+centered = false
+offset = Vector2(-55, -36)
+
+[node name="Light3" type="PointLight2D" parent="Lights"]
+position = Vector2(1660, 130)
+color = Color(1, 0.84, 0.58, 1)
+energy = 0.85
+texture = ExtResource("12")
+texture_scale = 2.1
+script = ExtResource("13")
+
+[node name="Shaft" type="Sprite2D" parent="Lights/Light3" groups=["fx"]]
+z_index = 1
+material = ExtResource("14")
+modulate = Color(1, 0.84, 0.58, 0.2)
+position = Vector2(-180, -94)
+scale = Vector2(1, 1)
+texture = ExtResource("15")
+centered = false
+
+[node name="Halo" type="Sprite2D" parent="Lights/Light3" groups=["fx"]]
+z_index = 1
+material = ExtResource("14")
+modulate = Color(1, 0.84, 0.58, 0.3)
+position = Vector2(0, -94)
+scale = Vector2(1.2, 0.8)
+texture = ExtResource("6")
+
+[node name="Core" type="Sprite2D" parent="Lights/Light3"]
+z_index = 0
+material = ExtResource("14")
+modulate = Color(1, 0.84, 0.58, 0.9)
+position = Vector2(0, -95)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("16")
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="DoorArchivesLabs" parent="Interactables" instance=ExtResource("18")]
+position = Vector2(95, 648)
+interact_id = "door_archives_labs"
+prompt_key = "PROMPT_ENTER"
+box = Vector2(120, 260)
+art = ExtResource("17")
+art_lift = 22
+art_material = SubResource("rim")
+use_priority = 8
+target_room = "labs"
+target_spawn = "from_archives"
+
+[node name="Shadows" type="Node2D" parent="."]
+
+[node name="Shadow" type="Sprite2D" parent="Shadows"]
+z_index = -7
+modulate = Color(1, 1, 1, 0.85)
+position = Vector2(480, 624)
+scale = Vector2(1.069, 0.99)
+texture = ExtResource("20")
+
+[node name="ExBurned" parent="Interactables" instance=ExtResource("21")]
+position = Vector2(480, 648)
+interact_id = "ex_burned"
+prompt_key = "PROMPT_EXAMINE"
+box = Vector2(200, 240)
+art = ExtResource("19")
+art_lift = 22
+art_material = SubResource("rim")
+dialogue_key = "ex_burned"
+
+[node name="ShelvesBurned" type="Sprite2D" parent="Scenery"]
+z_index = -5
+material = SubResource("rim")
+position = Vector2(760, 626)
+texture = ExtResource("19")
+centered = false
+offset = Vector2(-114, -296)
+flip_h = true
+
+[node name="Shadow2" type="Sprite2D" parent="Shadows"]
+z_index = -7
+modulate = Color(1, 1, 1, 0.85)
+position = Vector2(760, 624)
+scale = Vector2(1.069, 0.99)
+texture = ExtResource("20")
+
+[node name="ShelvesBurned2" type="Sprite2D" parent="Scenery"]
+z_index = -5
+material = SubResource("rim")
+position = Vector2(1060, 626)
+texture = ExtResource("19")
+centered = false
+offset = Vector2(-114, -296)
+
+[node name="Shadow3" type="Sprite2D" parent="Shadows"]
+z_index = -7
+modulate = Color(1, 1, 1, 0.85)
+position = Vector2(1060, 624)
+scale = Vector2(1.069, 0.99)
+texture = ExtResource("20")
+
+[node name="Rubble" type="Sprite2D" parent="Scenery"]
+z_index = 3
+material = SubResource("rim")
+position = Vector2(880, 646)
+texture = ExtResource("22")
+centered = false
+offset = Vector2(-98, -76)
+
+[node name="ReadDocClaraCard" parent="Interactables" instance=ExtResource("24")]
+position = Vector2(1240, 648)
+interact_id = "read_doc_clara_card"
+prompt_key = "PROMPT_READ"
+box = Vector2(70, 220)
+art = ExtResource("23")
+art_lift = 40
+art_material = SubResource("rim")
+glint = true
+use_priority = 25
+doc_id = "doc_clara_card"
+
+[node name="Papers" type="Sprite2D" parent="Scenery"]
+z_index = -5
+material = SubResource("rim")
+position = Vector2(620, 646)
+texture = ExtResource("25")
+centered = false
+offset = Vector2(-75, -28)
+
+[node name="Papers2" type="Sprite2D" parent="Scenery"]
+z_index = -5
+material = SubResource("rim")
+position = Vector2(1420, 646)
+texture = ExtResource("25")
+centered = false
+offset = Vector2(-75, -28)
+
+[node name="Cabinet" type="Sprite2D" parent="Scenery"]
+z_index = -5
+material = SubResource("rim")
+position = Vector2(1420, 626)
+texture = ExtResource("26")
+centered = false
+offset = Vector2(-50, -186)
+
+[node name="Shadow4" type="Sprite2D" parent="Shadows"]
+z_index = -7
+modulate = Color(1, 1, 1, 0.85)
+position = Vector2(1420, 624)
+scale = Vector2(0.469, 0.5)
+texture = ExtResource("20")
+
+[node name="Shadow5" type="Sprite2D" parent="Shadows"]
+z_index = -7
+modulate = Color(1, 1, 1, 0.85)
+position = Vector2(1660, 624)
+scale = Vector2(0.619, 0.57)
+texture = ExtResource("20")
+
+[node name="PuzzleTimeline" parent="Interactables" instance=ExtResource("28")]
+position = Vector2(1660, 648)
+interact_id = "puzzle_timeline"
+prompt_key = "PROMPT_USE"
+box = Vector2(120, 240)
+art = ExtResource("27")
+art_lift = 22
+art_material = SubResource("rim")
+use_priority = 10
+requires = PackedStringArray("doc:doc_incident_report=timeline_need_more")
+disabled_if_flags = PackedStringArray("timeline_done")
+puzzle_id = "timeline"
+intro_key = "ex_cabinet_locked"
+
+[node name="BatteryArchives" parent="Interactables" instance=ExtResource("30")]
+position = Vector2(1860, 648)
+interact_id = "battery_archives"
+prompt_key = "PROMPT_TAKE"
+box = Vector2(70, 220)
+art = ExtResource("29")
+art_lift = 30
+art_material = SubResource("rim")
+glint = true
+use_priority = 28
+
+[node name="Beyond" type="Parallax2D" parent="."]
+z_index = -30
+scroll_scale = Vector2(0.35, 1)
+repeat_size = Vector2(1536, 0)
+repeat_times = 4
+
+[node name="Art" type="Sprite2D" parent="Beyond"]
+position = Vector2(0, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("31")
+centered = false
+light_mask = 0
+material = SubResource("boost")
+
+[node name="Front" type="Parallax2D" parent="." groups=["fx"]]
+z_index = 10
+scroll_scale = Vector2(1.22, 1)
+repeat_size = Vector2(1536, 0)
+repeat_times = 4
+
+[node name="Top" type="Sprite2D" parent="Front"]
+light_mask = 0
+position = Vector2(0, -240)
+texture = ExtResource("33")
+centered = false
+
+[node name="Bottom" type="Sprite2D" parent="Front"]
+light_mask = 0
+position = Vector2(0, 604)
+texture = ExtResource("34")
+centered = false
+
+[node name="Mist" type="Parallax2D" parent="." groups=["fx"]]
+z_index = 6
+scroll_scale = Vector2(1, 1)
+autoscroll = Vector2(12, 0)
+repeat_size = Vector2(1024, 0)
+repeat_times = 4
+
+[node name="Art" type="Sprite2D" parent="Mist"]
+modulate = Color(0.96, 0.74, 0.46, 0.3)
+position = Vector2(0, 500)
+texture = ExtResource("35")
+centered = false
+
+[node name="Motes" type="CPUParticles2D" parent="." groups=["dust"]]
+z_index = 5
+material = ExtResource("5")
+position = Vector2(1000, 390)
+amount = 44
+texture = ExtResource("36")
+lifetime = 12
+preprocess = 12
+emission_shape = 3
+emission_rect_extents = Vector2(1000, 240)
+direction = Vector2(0.3, -1)
+spread = 40
+gravity = Vector2(0, -1)
+initial_velocity_min = 4
+initial_velocity_max = 12
+scale_amount_min = 0.2
+scale_amount_max = 0.6
+color = Color(0.96, 0.74, 0.46, 0.6)
+
+[node name="Dust" type="CPUParticles2D" parent="." groups=["dust"]]
+z_index = 3
+position = Vector2(1000, 300)
+amount = 66
+texture = ExtResource("37")
+lifetime = 14
+preprocess = 14
+emission_shape = 3
+emission_rect_extents = Vector2(1000, 300)
+spread = 180
+gravity = Vector2(0, 1.5)
+initial_velocity_min = 3
+initial_velocity_max = 9
+scale_amount_min = 0.25
+scale_amount_max = 0.6
+color = Color(1, 1, 1, 0.4)
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Spawns"]
+position = Vector2(200, 648)
+
+[node name="from_labs" type="Marker2D" parent="Spawns"]
+position = Vector2(200, 648)

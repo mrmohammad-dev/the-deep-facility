@@ -1,0 +1,26 @@
+{
+  "items": {
+    "flashlight": {"icon": "flashlight", "key": "ITEM_FLASHLIGHT"},
+    "card_jonah": {"icon": "card_jonah", "key": "ITEM_CARD_JONAH"},
+    "photo_door": {"icon": "photo", "key": "ITEM_PHOTO_DOOR"},
+    "keycard_l2": {"icon": "keycard_l2", "key": "ITEM_KEYCARD_L2"},
+    "medical_key": {"icon": "medical_key", "key": "ITEM_MEDICAL_KEY"},
+    "splicing_kit": {"icon": "splicing_kit", "key": "ITEM_SPLICING_KIT"},
+    "tape_damaged": {"icon": "tape_damaged", "key": "ITEM_TAPE_DAMAGED"},
+    "tape_lullaby": {"icon": "tape_lullaby", "key": "ITEM_TAPE_LULLABY"},
+    "fuse": {"icon": "fuse", "key": "ITEM_FUSE"},
+    "victor_badge": {"icon": "victor_badge", "key": "ITEM_VICTOR_BADGE"},
+    "drawing_1": {"icon": "drawing", "key": "ITEM_DRAWING_1", "drawing": 1},
+    "drawing_2": {"icon": "drawing", "key": "ITEM_DRAWING_2", "drawing": 2},
+    "drawing_3": {"icon": "drawing", "key": "ITEM_DRAWING_3", "drawing": 3},
+    "drawing_4": {"icon": "drawing", "key": "ITEM_DRAWING_4", "drawing": 4},
+    "drawing_5": {"icon": "drawing", "key": "ITEM_DRAWING_5", "drawing": 5},
+    "drawing_6": {"icon": "drawing", "key": "ITEM_DRAWING_6", "drawing": 6},
+    "drawing_7": {"icon": "drawing", "key": "ITEM_DRAWING_7", "drawing": 7}
+  },
+  "recipes": [
+    {"a": "tape_damaged", "b": "splicing_kit", "result": "tape_lullaby"}
+  ],
+  "starting_items": ["flashlight", "card_jonah", "photo_door"],
+  "starting_documents": ["doc_receipt"]
+}
